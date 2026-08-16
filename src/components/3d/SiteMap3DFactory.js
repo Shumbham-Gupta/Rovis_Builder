@@ -10,10 +10,10 @@ export function createSiteMapScene(buildingsList) {
   siteGroup.name = 'MasterSitePlan';
 
   // 1. Terrain Ground
-  const terrainGeo = new THREE.PlaneGeometry(100, 100, 32, 32);
+  const terrainGeo = new THREE.PlaneGeometry(120, 120, 32, 32);
   const terrainMat = new THREE.MeshStandardMaterial({
     color: 0xEEF3F8,
-    roughness: 0.8,
+    roughness: 0.85,
     metalness: 0.05,
   });
   const ground = new THREE.Mesh(terrainGeo, terrainMat);
@@ -28,11 +28,11 @@ export function createSiteMapScene(buildingsList) {
   });
 
   const lawnConfigs = [
-    { x: -25, z: -20, w: 32, d: 24 },
-    { x: 25, z: -22, w: 30, d: 26 },
-    { x: -24, z: 20, w: 34, d: 24 },
-    { x: 24, z: 22, w: 30, d: 24 },
-    { x: 0, z: -2, w: 18, d: 16 }
+    { x: -28, z: -22, w: 34, d: 26 },
+    { x: 28, z: -24, w: 32, d: 28 },
+    { x: -26, z: 22, w: 36, d: 26 },
+    { x: 26, z: 24, w: 32, d: 26 },
+    { x: 0, z: -2, w: 20, d: 18 }
   ];
 
   lawnConfigs.forEach((lc) => {
@@ -50,20 +50,20 @@ export function createSiteMapScene(buildingsList) {
   });
 
   // Main Central Avenue (30ft)
-  const mainRoadGeo = new THREE.BoxGeometry(10, 0.2, 85);
+  const mainRoadGeo = new THREE.BoxGeometry(11, 0.2, 95);
   const mainRoad = new THREE.Mesh(mainRoadGeo, roadMat);
   mainRoad.position.set(0, 0.1, 0);
   mainRoad.receiveShadow = true;
   siteGroup.add(mainRoad);
 
   // Cross Roads (25ft)
-  const crossRoad1 = new THREE.Mesh(new THREE.BoxGeometry(85, 0.2, 8), roadMat);
+  const crossRoad1 = new THREE.Mesh(new THREE.BoxGeometry(95, 0.2, 8.5), roadMat);
   crossRoad1.position.set(0, 0.1, -18);
   crossRoad1.receiveShadow = true;
   siteGroup.add(crossRoad1);
 
-  const crossRoad2 = new THREE.Mesh(new THREE.BoxGeometry(85, 0.2, 8), roadMat);
-  crossRoad2.position.set(0, 0.1, 16);
+  const crossRoad2 = new THREE.Mesh(new THREE.BoxGeometry(95, 0.2, 8.5), roadMat);
+  crossRoad2.position.set(0, 0.1, 18);
   crossRoad2.receiveShadow = true;
   siteGroup.add(crossRoad2);
 
@@ -77,12 +77,12 @@ export function createSiteMapScene(buildingsList) {
     opacity: 0.9,
     reflectivity: 0.95,
   });
-  const pondGeo = new THREE.CylinderGeometry(5.5, 5.5, 0.25, 32);
+  const pondGeo = new THREE.CylinderGeometry(5.8, 5.8, 0.25, 32);
   const pond = new THREE.Mesh(pondGeo, pondWaterMat);
   pond.position.set(-2, 0.15, -2);
   siteGroup.add(pond);
 
-  const pondRimGeo = new THREE.RingGeometry(5.4, 6.2, 32);
+  const pondRimGeo = new THREE.RingGeometry(5.7, 6.5, 32);
   const rimMat = new THREE.MeshStandardMaterial({ color: 0xD8C7AA, roughness: 0.4 });
   const rim = new THREE.Mesh(pondRimGeo, rimMat);
   rim.rotation.x = -Math.PI / 2;
@@ -97,7 +97,7 @@ export function createSiteMapScene(buildingsList) {
     [-8, 0, 12], [-8, 0, 4], [-8, 0, -8], [-8, 0, -28],
     [8, 0, 12], [8, 0, 4], [8, 0, -8], [8, 0, -28],
     [-28, 0, -4], [-34, 0, -4], [28, 0, -4], [34, 0, -4],
-    [-4, 0, 26], [4, 0, 26], [-12, 0, 24], [12, 0, 24]
+    [-4, 0, 28], [4, 0, 28], [-12, 0, 26], [12, 0, 26]
   ];
 
   treePositions.forEach(([tx, ty, tz]) => {
@@ -118,18 +118,18 @@ export function createSiteMapScene(buildingsList) {
 
   // 6. Entrance Gate Arch
   const gateMat = new THREE.MeshStandardMaterial({ color: 0xC5942B, metalness: 0.8, roughness: 0.2 });
-  const gateArchGeo = new THREE.BoxGeometry(12, 0.6, 1.2);
+  const gateArchGeo = new THREE.BoxGeometry(13, 0.7, 1.3);
   const gateArch = new THREE.Mesh(gateArchGeo, gateMat);
-  gateArch.position.set(0, 5.0, 36);
+  gateArch.position.set(0, 5.2, 38);
   siteGroup.add(gateArch);
 
-  const pillarGeo = new THREE.BoxGeometry(1.2, 5.0, 1.2);
+  const pillarGeo = new THREE.BoxGeometry(1.3, 5.2, 1.3);
   const pillar1 = new THREE.Mesh(pillarGeo, gateMat);
-  pillar1.position.set(-5.4, 2.5, 36);
+  pillar1.position.set(-5.8, 2.6, 38);
   siteGroup.add(pillar1);
 
   const pillar2 = new THREE.Mesh(pillarGeo, gateMat);
-  pillar2.position.set(5.4, 2.5, 36);
+  pillar2.position.set(5.8, 2.6, 38);
   siteGroup.add(pillar2);
 
   // 7. Position All 3 Buildings in the Site Map
@@ -137,15 +137,19 @@ export function createSiteMapScene(buildingsList) {
 
   buildingsList.forEach((bData) => {
     const bModel = createBuildingModel(bData);
-    // Scale slightly for map perspective
-    bModel.scale.set(0.65, 0.65, 0.65);
+    
+    // Scale appropriately based on floor count so tall 28-story building looks majestic
+    const scaleFactor = bData.id === 'building-01' ? 0.45 : 0.6;
+    bModel.scale.set(scaleFactor, scaleFactor, scaleFactor);
     bModel.position.set(bData.mapPosition.x, bData.mapPosition.y, bData.mapPosition.z);
 
+    const estHeight = bData.id === 'building-01' ? 80 * scaleFactor : bData.floors * 3.2 * scaleFactor;
+
     // Add clickable invisible bounding volume for map raycasting
-    const boundGeo = new THREE.BoxGeometry(22, bData.floors * 2.8, 20);
+    const boundGeo = new THREE.BoxGeometry(26 * scaleFactor, estHeight, 24 * scaleFactor);
     const boundMat = new THREE.MeshBasicMaterial({ visible: false });
     const boundMesh = new THREE.Mesh(boundGeo, boundMat);
-    boundMesh.position.y = (bData.floors * 2.8) / 2;
+    boundMesh.position.y = estHeight / 2;
     boundMesh.userData = {
       isMapBuilding: true,
       buildingId: bData.id,
@@ -156,9 +160,9 @@ export function createSiteMapScene(buildingsList) {
     // Floating 3D Marker Pin over building
     const pinGroup = new THREE.Group();
     pinGroup.name = `Pin_${bData.id}`;
-    pinGroup.position.set(0, bData.floors * 2.8 + 6, 0);
+    pinGroup.position.set(0, estHeight / scaleFactor + 8, 0);
 
-    const pinConeGeo = new THREE.ConeGeometry(1.2, 2.4, 16);
+    const pinConeGeo = new THREE.ConeGeometry(1.6, 3.2, 16);
     const pinConeMat = new THREE.MeshStandardMaterial({
       color: 0xC5942B,
       metalness: 0.85,
@@ -170,7 +174,7 @@ export function createSiteMapScene(buildingsList) {
     pinCone.rotation.x = Math.PI; // point downwards
     pinGroup.add(pinCone);
 
-    const pinSphereGeo = new THREE.SphereGeometry(1.0, 16, 16);
+    const pinSphereGeo = new THREE.SphereGeometry(1.3, 16, 16);
     const pinSphereMat = new THREE.MeshStandardMaterial({
       color: 0xFFF8E7,
       metalness: 0.2,
@@ -179,7 +183,7 @@ export function createSiteMapScene(buildingsList) {
       emissiveIntensity: 0.3
     });
     const pinSphere = new THREE.Mesh(pinSphereGeo, pinSphereMat);
-    pinSphere.position.y = 1.6;
+    pinSphere.position.y = 2.0;
     pinGroup.add(pinSphere);
 
     pinGroup.userData = {

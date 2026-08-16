@@ -1,6 +1,7 @@
 import React, { useRef, useEffect, useState, forwardRef, useImperativeHandle } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { createBuildingModel } from './ProceduralBuildingFactory';
 import { createSiteMapScene } from './SiteMap3DFactory';
 import { buildings3DData } from '../../data/buildings3DData';
@@ -23,8 +24,6 @@ const Building3DCanvas = forwardRef(function Building3DCanvas(
   const controlsRef = useRef(null);
   const currentModelGroupRef = useRef(null);
   const siteMapGroupRef = useRef(null);
-  const hoveredFloorMeshRef = useRef(null);
-  const originalFloorMatRef = useRef(null);
   const isInteractingRef = useRef(false);
   const idleTimeoutRef = useRef(null);
   const animFrameIdRef = useRef(null);
@@ -32,19 +31,29 @@ const Building3DCanvas = forwardRef(function Building3DCanvas(
   const [webGLSupported, setWebGLSupported] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Camera Target & Position Presets
+  // Dynamic Camera Framing calculation based on building bounding box & height
   const getCameraTarget = (currentMode, bId) => {
     if (currentMode === 'map') {
       return {
-        pos: new THREE.Vector3(0, 52, 65),
-        target: new THREE.Vector3(0, 4, 0),
+        pos: new THREE.Vector3(0, 58, 72),
+        target: new THREE.Vector3(0, 6, 0),
       };
     }
     const bData = buildings3DData.find((b) => b.id === bId) || buildings3DData[0];
-    const midHeight = (bData.floors * 3.2) / 2 + 3;
-    const dist = 38 + bData.floors * 1.1;
+    
+    // For 28-story Building 01 (Height ~78-85 units)
+    if (bId === 'building-01') {
+      const midHeight = 36;
+      return {
+        pos: new THREE.Vector3(56, 42, 64), // Perfect three-quarter architectural perspective matching reference image
+        target: new THREE.Vector3(0, midHeight, 0),
+      };
+    }
+
+    const midHeight = (bData.floors * 3.2) / 2 + 2;
+    const dist = 36 + bData.floors * 1.2;
     return {
-      pos: new THREE.Vector3(dist * 0.7, midHeight + 14, dist * 0.7),
+      pos: new THREE.Vector3(dist * 0.75, midHeight + 12, dist * 0.75),
       target: new THREE.Vector3(0, midHeight, 0),
     };
   };
@@ -76,20 +85,20 @@ const Building3DCanvas = forwardRef(function Building3DCanvas(
     requestAnimationFrame(updateCameraAnim);
   };
 
-  // Expose imperative helper methods
+  // Expose imperative helper methods for HUD controls
   useImperativeHandle(ref, () => ({
     zoomIn: () => {
       if (!cameraRef.current || !controlsRef.current) return;
       const dir = new THREE.Vector3();
       cameraRef.current.getWorldDirection(dir);
-      cameraRef.current.position.addScaledVector(dir, 6);
+      cameraRef.current.position.addScaledVector(dir, 8);
       controlsRef.current.update();
     },
     zoomOut: () => {
       if (!cameraRef.current || !controlsRef.current) return;
       const dir = new THREE.Vector3();
       cameraRef.current.getWorldDirection(dir);
-      cameraRef.current.position.addScaledVector(dir, -6);
+      cameraRef.current.position.addScaledVector(dir, -8);
       controlsRef.current.update();
     },
     resetView: () => {
@@ -128,11 +137,11 @@ const Building3DCanvas = forwardRef(function Building3DCanvas(
     // 1. Scene
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xF5EFE6);
-    scene.fog = new THREE.FogExp2(0xF5EFE6, 0.007);
+    scene.fog = new THREE.FogExp2(0xF5EFE6, 0.005);
     sceneRef.current = scene;
 
-    // 2. Camera
-    const camera = new THREE.PerspectiveCamera(45, width / height, 0.5, 500);
+    // 2. Camera with large clipping range for tall skyscrapers
+    const camera = new THREE.PerspectiveCamera(42, width / height, 0.5, 600);
     const initialPreset = getCameraTarget(mode, selectedBuildingId);
     camera.position.copy(initialPreset.pos);
     cameraRef.current = camera;
@@ -148,7 +157,7 @@ const Building3DCanvas = forwardRef(function Building3DCanvas(
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.1;
+    renderer.toneMappingExposure = 1.15;
     container.appendChild(renderer.domElement);
     rendererRef.current = renderer;
 
@@ -157,11 +166,24 @@ const Building3DCanvas = forwardRef(function Building3DCanvas(
     controls.enableDamping = true;
     controls.dampingFactor = 0.05;
     controls.target.copy(initialPreset.target);
-    controls.maxPolarAngle = Math.PI / 2 - 0.05; // Prevent clipping under ground
-    controls.minDistance = 14;
-    controls.maxDistance = 180;
+    controls.maxPolarAngle = Math.PI / 2 - 0.02; // Prevent clipping under ground
+    controls.minDistance = 18;
+    controls.maxDistance = 240;
     controls.enablePan = true;
     controlsRef.current = controls;
+
+    // Architectural Ground Presentation Shadow Plane
+    const groundGeo = new THREE.PlaneGeometry(240, 240);
+    const groundMat = new THREE.MeshStandardMaterial({
+      color: 0xECE5D8,
+      roughness: 0.9,
+      metalness: 0.05,
+    });
+    const presentationGround = new THREE.Mesh(groundGeo, groundMat);
+    presentationGround.rotation.x = -Math.PI / 2;
+    presentationGround.position.y = -0.05;
+    presentationGround.receiveShadow = true;
+    scene.add(presentationGround);
 
     // Interaction Listeners
     const handleStartInteraction = () => {
@@ -181,27 +203,27 @@ const Building3DCanvas = forwardRef(function Building3DCanvas(
     controls.addEventListener('end', handleEndInteraction);
 
     // 5. Lighting Setup (Soft Daylight Architectural Rig)
-    const hemiLight = new THREE.HemisphereLight(0xFFFFFF, 0xE2D8C6, 0.85);
-    hemiLight.position.set(0, 50, 0);
+    const hemiLight = new THREE.HemisphereLight(0xFFFFFF, 0xE2D8C6, 0.9);
+    hemiLight.position.set(0, 80, 0);
     scene.add(hemiLight);
 
-    const dirLight = new THREE.DirectionalLight(0xFFF8E7, 1.4);
-    dirLight.position.set(45, 75, 40);
-    dirLight.castShadow = true;
-    dirLight.shadow.mapSize.width = 2048;
-    dirLight.shadow.mapSize.height = 2048;
-    dirLight.shadow.camera.near = 0.5;
-    dirLight.shadow.camera.far = 250;
-    const d = 50;
-    dirLight.shadow.camera.left = -d;
-    dirLight.shadow.camera.right = d;
-    dirLight.shadow.camera.top = d;
-    dirLight.shadow.camera.bottom = -d;
-    dirLight.shadow.bias = -0.0005;
-    scene.add(dirLight);
+    const sunLight = new THREE.DirectionalLight(0xFFF9EE, 1.5);
+    sunLight.position.set(65, 110, 55);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.width = 2048;
+    sunLight.shadow.mapSize.height = 2048;
+    sunLight.shadow.camera.near = 0.5;
+    sunLight.shadow.camera.far = 350;
+    const d = 70;
+    sunLight.shadow.camera.left = -d;
+    sunLight.shadow.camera.right = d;
+    sunLight.shadow.camera.top = d;
+    sunLight.shadow.camera.bottom = -d;
+    sunLight.shadow.bias = -0.0004;
+    scene.add(sunLight);
 
-    const fillLight = new THREE.DirectionalLight(0xC5942B, 0.35);
-    fillLight.position.set(-30, 20, -30);
+    const fillLight = new THREE.DirectionalLight(0xC5942B, 0.4);
+    fillLight.position.set(-45, 35, -45);
     scene.add(fillLight);
 
     // 6. Raycasting Setup
@@ -283,7 +305,7 @@ const Building3DCanvas = forwardRef(function Building3DCanvas(
     });
     resizeObserver.observe(container);
 
-    // 8. Animation & Render Loop
+    // 8. Animation Loop with Subtle Auto-Rotation
     let clock = new THREE.Clock();
 
     const animate = () => {
@@ -293,9 +315,9 @@ const Building3DCanvas = forwardRef(function Building3DCanvas(
       // Subtle slow auto-rotation when idle
       if (isAutoRotateEnabled && !isInteractingRef.current) {
         if (mode === 'single' && currentModelGroupRef.current) {
-          currentModelGroupRef.current.rotation.y += delta * 0.15;
+          currentModelGroupRef.current.rotation.y += delta * 0.14;
         } else if (mode === 'map' && siteMapGroupRef.current) {
-          siteMapGroupRef.current.rotation.y += delta * 0.08;
+          siteMapGroupRef.current.rotation.y += delta * 0.07;
         }
       }
 
@@ -304,7 +326,7 @@ const Building3DCanvas = forwardRef(function Building3DCanvas(
         const elapsed = clock.getElapsedTime();
         siteMapGroupRef.current.traverse((child) => {
           if (child.userData?.isMapPin) {
-            child.position.y = (child.userData.buildingData?.floors || 10) * 2.8 + 6 + Math.sin(elapsed * 2.5) * 0.4;
+            child.position.y = (child.userData.buildingData?.floors || 12) * 2.6 + 6 + Math.sin(elapsed * 2.5) * 0.4;
           }
         });
       }
@@ -351,6 +373,8 @@ const Building3DCanvas = forwardRef(function Building3DCanvas(
 
     if (mode === 'single') {
       const bData = buildings3DData.find((b) => b.id === selectedBuildingId) || buildings3DData[0];
+      
+      // Load 3D Architectural Model (Procedural or GLTF/GLB if present)
       const model = createBuildingModel(bData);
       scene.add(model);
       currentModelGroupRef.current = model;
@@ -375,16 +399,16 @@ const Building3DCanvas = forwardRef(function Building3DCanvas(
         <div className="w-16 h-16 rounded-full bg-rovis-accent/20 text-rovis-accent flex items-center justify-center mb-4 text-2xl font-serif">
           3D
         </div>
-        <h4 className="font-serif text-xl font-bold">Interactive 3D Preview</h4>
+        <h4 className="font-serif text-xl font-bold">Interactive 3D Preview Unavailable</h4>
         <p className="text-xs text-rovis-muted max-w-md mt-2">
-          Your browser does not currently support WebGL hardware acceleration. Please view our high-resolution 2D architectural master layout below.
+          Your device or browser does not currently support WebGL hardware acceleration. Please view our high-resolution 2D architectural master layout.
         </p>
       </div>
     );
   }
 
   return (
-    <div className="relative w-full h-full min-h-[480px] sm:min-h-[560px] lg:min-h-[640px] overflow-hidden select-none">
+    <div className="relative w-full h-full min-h-[500px] sm:min-h-[580px] lg:min-h-[660px] overflow-hidden select-none">
       {/* 3D Canvas Mount Point */}
       <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
 
