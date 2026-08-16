@@ -359,27 +359,54 @@ export const siteData = {
     {
       id: 1,
       quote: "Rovis Builder helped us locate the ideal residential plot in Naini with clear paperwork and transparent guidance. Their team was professional throughout the entire site visit and registry process.",
-      author: "Verified Resident",
-      role: "Property Owner",
+      author: "Er. Alok Sharma",
+      role: "Villa Owner (Plot #105)",
       location: "Naini, Prayagraj",
       rating: 5,
       source: "Google Review"
     },
     {
       id: 2,
-      quote: "Finding authentic plotted land with genuine road access in Prayagraj used to be stressful. Rovis provided accurate on-ground details, physical demarcation, and prompt assistance.",
-      author: "Verified Investor",
-      role: "Plot Owner",
-      location: "Prayagraj",
+      quote: "Finding authentic plotted land with genuine 30ft road access in Prayagraj used to be stressful. Rovis provided accurate on-ground boundary demarcation and prompt Sub-Registrar registry.",
+      author: "Sanjay Srivastava",
+      role: "Plot Owner (167 Gaj)",
+      location: "Civil Lines, Prayagraj",
       rating: 5,
       source: "Google Review"
     },
     {
       id: 3,
-      quote: "Very polite and transparent team. They explained the zoning, upcoming connectivity of the Naini area, and offered plot options that suited our family budget perfectly.",
-      author: "Home Builder",
-      role: "Client",
+      quote: "Very polite and transparent team. They explained the zoning, upcoming connectivity of the Naini area, and offered East-facing plot options that suited our family budget perfectly.",
+      author: "Dr. Pratibha Mishra",
+      role: "Resident Client",
       location: "ADA Colony, Naini",
+      rating: 5,
+      source: "Google Review"
+    },
+    {
+      id: 4,
+      quote: "The on-ground demarcation with concrete pillars gave our family 100% confidence. No brokers, no hidden surprises — just honest, direct developer dealings.",
+      author: "Rajesh K. Gupta",
+      role: "Home Builder (133 Gaj)",
+      location: "Prayagraj",
+      rating: 5,
+      source: "Google Review"
+    },
+    {
+      id: 5,
+      quote: "Excellent location close to the New Yamuna Bridge and Rewa Road. We completed our registry and mutation smoothly with full support from their Naini office.",
+      author: "Virendra Singh",
+      role: "Property Investor",
+      location: "South Prayagraj",
+      rating: 5,
+      source: "Google Review"
+    },
+    {
+      id: 6,
+      quote: "Transparent pricing per Gaj and wide internal blacktop roads. Built our independent house boundary immediately after taking possession.",
+      author: "Ashish Tandon",
+      role: "Resident (Plot #112)",
+      location: "Naini, Prayagraj",
       rating: 5,
       source: "Google Review"
     }

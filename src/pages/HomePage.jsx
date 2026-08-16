@@ -3,20 +3,15 @@ import HeroSection from '../sections/home/HeroSection';
 import LiveActivityTicker from '../components/trust/LiveActivityTicker';
 import TrustStrip from '../sections/home/TrustStrip';
 import AboutSection from '../sections/home/AboutSection';
-import StoryTimeline from '../sections/home/StoryTimeline';
 import FeaturedProject from '../sections/home/FeaturedProject';
 import DevelopmentProgressTracker from '../components/trust/DevelopmentProgressTracker';
 import InteractiveMasterPlan from '../components/layout/InteractiveMasterPlan';
 import VirtualTour360 from '../components/interactive/VirtualTour360';
-import ProjectHighlights from '../sections/home/ProjectHighlights';
 import WhyRovis from '../sections/home/WhyRovis';
-import LegalProcessGuide from '../components/trust/LegalProcessGuide';
-import VastuCompassVisualizer from '../components/vastu/VastuCompassVisualizer';
 import LocationSection from '../sections/home/LocationSection';
 import RequestVideoCta from '../components/trust/RequestVideoCta';
 import PropertyExplorer from '../sections/home/PropertyExplorer';
 import EmiAndGrowthCalculator from '../components/calculator/EmiAndGrowthCalculator';
-import PlotComparisonMatrix from '../components/comparison/PlotComparisonMatrix';
 import GalleryPreview from '../sections/home/GalleryPreview';
 import TestimonialsSection from '../sections/home/TestimonialsSection';
 import CtaBanner from '../sections/home/CtaBanner';
@@ -25,70 +20,55 @@ import ContactSplit from '../sections/home/ContactSplit';
 export default function HomePage() {
   return (
     <main className="overflow-hidden">
-      {/* 1. Cinematic Hero with Multi-Property Carousel */}
+      {/* 1. Luminous Hero with Multi-Property Spotlight */}
       <HeroSection />
 
-      {/* 2. Live Social Proof & Activity Ticker */}
+      {/* 2. Live On-Ground Activity Social Proof Ticker */}
       <LiveActivityTicker />
 
-      {/* 3. Trust / Statistics Strip */}
+      {/* 3. Trust & Key Metric Strip */}
       <TrustStrip />
 
-      {/* 4. About Rovis (Prayagraj Heritage & Vastu Context) */}
+      {/* 4. Brand Narrative & Heritage Overview */}
       <AboutSection />
 
-      {/* 5. Company Story Timeline */}
-      <StoryTimeline />
-
-      {/* 6. Featured Project (Rovis Royal City Showcase) */}
+      {/* 5. Signature Development Showcase (Rovis Royal City) */}
       <FeaturedProject />
 
-      {/* 7. Live On-Ground Construction & Development Progress Tracker */}
+      {/* 6. On-Ground Construction & Development Milestone Tracker */}
       <DevelopmentProgressTracker />
 
-      {/* 8. Interactive Master Subdivision & Plot Grid Explorer */}
+      {/* 7. Interactive Master Subdivision & Plot Layout Grid */}
       <InteractiveMasterPlan />
 
-      {/* 9. 360° Interactive Virtual Site Tour Panorama */}
+      {/* 8. 360° Interactive Virtual Site Tour with Hotspots */}
       <VirtualTour360 />
 
-      {/* 10. Transparent 6-Step Legal & Land Registry Guide */}
-      <LegalProcessGuide />
-
-      {/* 11. Project Highlights */}
-      <ProjectHighlights />
-
-      {/* 12. Why Rovis (Dark Luxury Section) */}
+      {/* 9. Why Choose Rovis (Cashmere Sandstone Luxury Section) */}
       <WhyRovis />
 
-      {/* 13. Interactive Vastu & Sunlight Direction Visualizer */}
-      <VastuCompassVisualizer />
-
-      {/* 14. Location & Connectivity Corridor */}
+      {/* 10. Strategic Location & Growth Corridor Map */}
       <LocationSection />
 
-      {/* 15. Direct Drone & Ground Video on WhatsApp Lead Magnet */}
+      {/* 11. WhatsApp Drone & Site Video Lead Magnet */}
       <RequestVideoCta />
 
-      {/* 16. Interactive Property Discovery Explorer */}
+      {/* 12. Smart Plot Discovery Explorer (Filter by Size & Vastu) */}
       <PropertyExplorer />
 
-      {/* 17. Land EMI & 5-Year Investment Growth Estimator */}
+      {/* 13. Plot Loan EMI & 5-Year Capital Growth Estimator */}
       <EmiAndGrowthCalculator />
 
-      {/* 18. Side-by-Side Plot Comparison Matrix */}
-      <PlotComparisonMatrix />
-
-      {/* 19. Masonry Gallery Preview */}
+      {/* 14. Editorial Photo Gallery Preview */}
       <GalleryPreview />
 
-      {/* 20. Testimonials & Google Rating */}
+      {/* 15. Verified Resident Reviews Infinite Marquee */}
       <TestimonialsSection />
 
-      {/* 21. Conversion CTA Banner */}
+      {/* 16. Action CTA Banner */}
       <CtaBanner />
 
-      {/* 22. Contact & Callback Form */}
+      {/* 17. Direct Developer Contact & Office Location */}
       <ContactSplit />
     </main>
   );
