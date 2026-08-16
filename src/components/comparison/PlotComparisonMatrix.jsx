@@ -123,14 +123,14 @@ export default function PlotComparisonMatrix() {
   const matrixData = isHindi ? comparisonDataHi : comparisonDataEn;
 
   return (
-    <section className="py-20 bg-rovis-bg dark:bg-[#070D14] transition-colors border-t border-rovis-border dark:border-gray-800">
+    <section className="py-20 bg-white transition-colors border-t border-rovis-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <span className="text-xs font-semibold tracking-[0.25em] uppercase text-rovis-accent block mb-2">
+          <span className="text-xs font-bold tracking-[0.25em] uppercase text-rovis-accent block mb-2">
             {t('comparison.eyebrow', 'Side-by-Side Evaluation • भूखंड तुलना सारणी')}
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-rovis-primary dark:text-white">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-rovis-primary">
             {t('comparison.title', 'PLOT COMPARISON MATRIX')}
           </h2>
           <p className="mt-3 text-xs sm:text-sm text-rovis-muted max-w-xl mx-auto">
@@ -139,7 +139,7 @@ export default function PlotComparisonMatrix() {
         </div>
 
         {/* Responsive Table Container */}
-        <div className="bg-white dark:bg-[#0F1722] rounded-3xl border border-rovis-border dark:border-gray-800 shadow-xl overflow-hidden overflow-x-auto">
+        <div className="bg-white rounded-3xl border border-rovis-border shadow-xl overflow-hidden overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[760px]">
             <thead>
               <tr className="bg-[#182333] text-white divide-x divide-white/10">
@@ -147,67 +147,67 @@ export default function PlotComparisonMatrix() {
                   {t('comparison.configHeader', 'Plot Configuration')}
                 </th>
                 <th className="p-5 text-center w-[18.75%]">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-rovis-accent block">{isHindi ? 'कॉम्पैक्ट' : 'Compact'}</span>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-rovis-champagne block">{isHindi ? 'कॉम्पैक्ट' : 'Compact'}</span>
                   <span className="font-serif text-lg font-bold">1,000 sq.ft.</span>
                   <span className="text-xs text-rovis-champagne block">≈ 111 Gaj (गज़)</span>
                 </th>
-                <th className="p-5 text-center w-[18.75%] bg-rovis-accent/20 border-b-2 border-rovis-accent">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400 block">{isHindi ? 'सर्वाधिक लोकप्रिय' : 'Most Popular'}</span>
+                <th className="p-5 text-center w-[18.75%] bg-rovis-accent/25 border-b-2 border-rovis-accent">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300 block">{isHindi ? 'सर्वाधिक लोकप्रिय' : 'Most Popular'}</span>
                   <span className="font-serif text-lg font-bold">1,200 sq.ft.</span>
                   <span className="text-xs text-amber-300 block">≈ 133 Gaj (गज़)</span>
                 </th>
                 <th className="p-5 text-center w-[18.75%]">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-rovis-accent block">{isHindi ? 'प्रीमियम' : 'Premium'}</span>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-rovis-champagne block">{isHindi ? 'प्रीमियम' : 'Premium'}</span>
                   <span className="font-serif text-lg font-bold">1,500 sq.ft.</span>
                   <span className="text-xs text-rovis-champagne block">≈ 167 Gaj (गज़)</span>
                 </th>
                 <th className="p-5 text-center w-[18.75%]">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-rovis-accent block">{isHindi ? 'भव्य एस्टेट' : 'Grand Estate'}</span>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-rovis-champagne block">{isHindi ? 'भव्य एस्टेट' : 'Grand Estate'}</span>
                   <span className="font-serif text-lg font-bold">2,000+ sq.ft.</span>
                   <span className="text-xs text-rovis-champagne block">≈ 222+ Gaj (गज़)</span>
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-rovis-border dark:divide-gray-800 text-xs">
+            <tbody className="divide-y divide-rovis-border text-xs">
               {matrixData.map((row, idx) => (
                 <tr
                   key={row.feature}
-                  className={`divide-x divide-rovis-border dark:divide-gray-800 ${
-                    idx % 2 === 0 ? 'bg-transparent' : 'bg-rovis-bg/50 dark:bg-[#121A28]/50'
+                  className={`divide-x divide-rovis-border ${
+                    idx % 2 === 0 ? 'bg-white' : 'bg-[#FAFBFD]'
                   }`}
                 >
-                  <td className="p-4 font-semibold text-rovis-primary dark:text-gray-200">
+                  <td className="p-4 font-bold text-rovis-primary">
                     {row.feature}
                   </td>
-                  <td className="p-4 text-center text-rovis-muted dark:text-gray-300">
+                  <td className="p-4 text-center text-rovis-muted">
                     {row.p1000}
                   </td>
-                  <td className="p-4 text-center font-bold text-rovis-primary dark:text-white bg-rovis-gold-light/20 dark:bg-rovis-accent/5">
+                  <td className="p-4 text-center font-bold text-rovis-primary bg-rovis-gold-light/40">
                     {row.p1200}
                   </td>
-                  <td className="p-4 text-center text-rovis-muted dark:text-gray-300">
+                  <td className="p-4 text-center text-rovis-muted">
                     {row.p1500}
                   </td>
-                  <td className="p-4 text-center font-medium text-rovis-primary dark:text-gray-200">
+                  <td className="p-4 text-center font-semibold text-rovis-primary">
                     {row.p2000}
                   </td>
                 </tr>
               ))}
 
               {/* Action Buttons Row */}
-              <tr className="divide-x divide-rovis-border dark:divide-gray-800 bg-rovis-bg dark:bg-[#070D14]">
+              <tr className="divide-x divide-rovis-border bg-rovis-bg">
                 <td className="p-5 font-bold uppercase text-[10px] tracking-widest text-rovis-muted">
                   {isHindi ? 'सीधा कॉलबैक' : 'Direct Callback'}
                 </td>
                 <td className="p-4 text-center">
                   <button
                     onClick={() => openEnquiry({ name: 'Rovis Royal City - 1,000 sq.ft. (111 Gaj)' })}
-                    className="w-full py-2 px-3 rounded-lg bg-rovis-primary hover:bg-black dark:bg-white dark:text-black dark:hover:bg-gray-200 text-white text-[11px] font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+                    className="w-full py-2 px-3 rounded-lg bg-rovis-primary hover:bg-black text-white text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
                   >
                     {t('comparison.selectBtn', 'Select')} 111 Gaj
                   </button>
                 </td>
-                <td className="p-4 text-center bg-rovis-gold-light/20 dark:bg-rovis-accent/5">
+                <td className="p-4 text-center bg-rovis-gold-light/40">
                   <button
                     onClick={() => openEnquiry({ name: 'Rovis Royal City - 1,200 sq.ft. (133 Gaj)' })}
                     className="w-full py-2.5 px-3 rounded-lg bg-rovis-accent hover:bg-rovis-accent-hover text-white text-[11px] font-bold uppercase tracking-wider transition-colors shadow-sm cursor-pointer"
@@ -218,7 +218,7 @@ export default function PlotComparisonMatrix() {
                 <td className="p-4 text-center">
                   <button
                     onClick={() => openEnquiry({ name: 'Rovis Royal City - 1,500 sq.ft. (167 Gaj)' })}
-                    className="w-full py-2 px-3 rounded-lg bg-rovis-primary hover:bg-black dark:bg-white dark:text-black dark:hover:bg-gray-200 text-white text-[11px] font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+                    className="w-full py-2 px-3 rounded-lg bg-rovis-primary hover:bg-black text-white text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
                   >
                     {t('comparison.selectBtn', 'Select')} 167 Gaj
                   </button>
@@ -226,7 +226,7 @@ export default function PlotComparisonMatrix() {
                 <td className="p-4 text-center">
                   <button
                     onClick={() => openEnquiry({ name: 'Rovis Royal City - 2,000+ sq.ft. (222+ Gaj)' })}
-                    className="w-full py-2 px-3 rounded-lg bg-rovis-primary hover:bg-black dark:bg-white dark:text-black dark:hover:bg-gray-200 text-white text-[11px] font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+                    className="w-full py-2 px-3 rounded-lg bg-rovis-primary hover:bg-black text-white text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
                   >
                     {t('comparison.selectBtn', 'Select')} 222+ Gaj
                   </button>

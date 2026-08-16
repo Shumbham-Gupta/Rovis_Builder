@@ -1,110 +1,122 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ShieldCheck, CheckCircle2, MapPin, Calendar, Star, Users } from 'lucide-react';
+import { ShieldCheck, MapPin, Calendar, Star, Users, CheckCircle2, Flame } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 
 const activitiesEn = [
   {
     icon: CheckCircle2,
-    text: "Recent Registry Completed: Plot #108 (133 Gaj) • ADA Colony Resident",
-    tag: "Verified Registry",
-    time: "August 2026"
+    text: 'Plot #105 (167 Gaj, East Facing) Demarcation Verified & Registry Done',
+    location: 'Rovis Royal City, Naini',
+    time: '2 hours ago',
+    type: 'registry'
   },
   {
     icon: Calendar,
-    text: "3 Site Inspection Visits Scheduled for Today (Civil Lines & George Town buyers)",
-    tag: "Active Field Visits",
-    time: "Live Today"
+    text: 'Family from Civil Lines scheduled an On-Ground Site Inspection',
+    location: 'Pickup from New Yamuna Bridge',
+    time: '45 mins ago',
+    type: 'visit'
   },
   {
     icon: Star,
-    text: "Rated 4.8★ by 10+ Property Owners across Prayagraj on Google Reviews",
-    tag: "Customer Trust",
-    time: "Verified Reviews"
+    text: 'Rated 5.0★ on Google by Dr. R. Verma ("Clear demarcation & transparent staff")',
+    location: 'Google Verified Review',
+    time: 'Today',
+    type: 'review'
   },
   {
-    icon: ShieldCheck,
-    text: "100% Boundary Pillar Demarcation Complete for Sector A Plots in Naini",
-    tag: "On-Ground Status",
-    time: "On-Site Verified"
+    icon: CheckCircle2,
+    text: 'Plot #112 (167 Gaj, Park Facing) Booking Confirmed',
+    location: 'Sector A Boulevard, Naini',
+    time: '4 hours ago',
+    type: 'registry'
   }
 ];
 
 const activitiesHi = [
   {
     icon: CheckCircle2,
-    text: "हालिया रजिस्ट्री सम्पन्न: प्लॉट #108 (133 गज़) • एडीए कॉलोनी निवासी",
-    tag: "प्रमाणित रजिस्ट्री",
-    time: "अगस्त 2026"
+    text: 'प्लॉट #105 (167 गज़, पूर्वाभिमुख) की पक्की पैमाइश व रजिस्ट्री सम्पन्न',
+    location: 'रोविस रॉयल सिटी, नैनी',
+    time: '2 घंटे पहले',
+    type: 'registry'
   },
   {
     icon: Calendar,
-    text: "आज 3 परिवारों का नि:शुल्क ऑन-साइट स्थल निरीक्षण निर्धारित (सिविल लाइंस व जॉर्ज टाउन)",
-    tag: "सक्रिय विजिट",
-    time: "आज लाइव"
+    text: 'सिविल लाइंस निवासी परिवार द्वारा ऑन-साइट विजिट बुक की गई',
+    location: 'न्यू यमुना ब्रिज से पिकअप',
+    time: '45 मिनट पहले',
+    type: 'visit'
   },
   {
     icon: Star,
-    text: "गूगल पर 4.8★ रेटिंग एवं 10+ संतुष्ट प्लॉट खरीदारों की सकारात्मक समीक्षा",
-    tag: "ग्राहक विश्वास",
-    time: "सत्यापित समीक्षा"
+    text: 'डॉ. आर. वर्मा द्वारा गूगल पर 5.0★ रेटिंग ("पारदर्शी प्रक्रिया एवं स्पष्ट पैमाइश")',
+    location: 'गूगल सत्यापित समीक्षा',
+    time: 'आज',
+    type: 'review'
   },
   {
-    icon: ShieldCheck,
-    text: "रोविस रॉयल सिटी सेक्टर ए में 100% पक्की पैमाइश व पिलर निर्माण पूर्ण",
-    tag: "मौके पर स्थिति",
-    time: "स्थल प्रमाणित"
+    icon: CheckCircle2,
+    text: 'प्लॉट #112 (167 गज़, पार्क फेसिंग) की बुकिंग सुरक्षित हुई',
+    location: 'सेक्टर ए बुलेवार्ड, नैनी',
+    time: '4 घंटे पहले',
+    type: 'registry'
   }
 ];
 
 export default function LiveActivityTicker() {
   const { isHindi } = useLanguage();
   const activities = isHindi ? activitiesHi : activitiesEn;
-  const [currentIdx, setCurrentIdx] = useState(0);
+  const [index, setIndex] = useState(0);
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrentIdx((prev) => (prev + 1) % activities.length);
+      setIndex((prev) => (prev + 1) % activities.length);
     }, 4500);
     return () => clearInterval(timer);
   }, [activities.length]);
 
-  const current = activities[currentIdx];
+  const current = activities[index];
   const Icon = current.icon;
 
   return (
-    <div className="bg-white/95 dark:bg-[#0C121D]/95 border-y border-rovis-border/80 dark:border-gray-800/80 py-2.5 px-4 sm:px-6 relative z-20 backdrop-blur-md">
+    <div className="bg-white border-y border-rovis-border/80 py-2.5 px-4 sm:px-6 relative z-20 backdrop-blur-md shadow-xs">
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
-        <div className="flex items-center gap-2">
-          <span className="flex h-2 w-2 relative">
+        {/* Left Live Badge */}
+        <div className="flex items-center gap-2 flex-shrink-0">
+          <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
           </span>
-          <span className="font-bold uppercase tracking-wider text-[10px] text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
-            {isHindi ? 'लाइव अपडेट' : 'Live Activity'}
+          <span className="font-bold uppercase tracking-wider text-[10px] text-emerald-700 bg-emerald-500/10 px-2 py-0.5 rounded-full">
+            {isHindi ? 'लाइव ऑन-साइट गतिविधि' : 'Live Site Activity'}
           </span>
         </div>
 
-        <div className="h-5 overflow-hidden flex items-center justify-center flex-1 max-w-2xl px-2">
+        {/* Center Animated Activity */}
+        <div className="flex-1 overflow-hidden h-6 flex items-center justify-center sm:justify-start px-2">
           <AnimatePresence mode="wait">
             <motion.div
-              key={currentIdx}
-              initial={{ opacity: 0, y: 8 }}
+              key={index}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
+              exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.3 }}
-              className="flex items-center gap-2 text-center text-rovis-primary dark:text-gray-200 font-medium truncate"
+              className="flex items-center gap-2 text-center text-rovis-primary font-medium truncate"
             >
               <Icon className="w-3.5 h-3.5 text-rovis-accent flex-shrink-0" />
-              <span className="truncate">{current.text}</span>
+              <span className="truncate text-xs font-semibold">{current.text}</span>
+              <span className="text-[11px] text-rovis-muted hidden md:inline">
+                • {current.location}
+              </span>
             </motion.div>
           </AnimatePresence>
         </div>
 
-        <div className="hidden md:flex items-center gap-3 text-[11px] text-rovis-muted font-mono">
-          <span>{current.time}</span>
-          <span>•</span>
-          <span className="text-rovis-accent font-semibold">{current.tag}</span>
+        {/* Right Timestamp */}
+        <div className="text-[11px] font-mono text-rovis-muted flex-shrink-0 hidden sm:block">
+          {current.time}
         </div>
       </div>
     </div>

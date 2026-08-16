@@ -2,216 +2,229 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Compass,
-  Maximize2,
-  MapPin,
-  Sparkles,
-  Info,
-  ChevronLeft,
-  ChevronRight,
-  Sun,
   Eye,
-  RotateCw
+  Layers,
+  Sparkles,
+  MapPin,
+  Calendar,
+  Maximize2,
+  CheckCircle2,
+  RotateCw,
+  Sun
 } from 'lucide-react';
 import { useModal } from '../../context/ModalContext';
 import { useLanguage } from '../../context/LanguageContext';
 
-const hotspots = [
+const viewpointsEn = [
   {
-    id: 1,
-    x: 20, // percentage position
-    y: 55,
-    title: '30ft Main Avenue Entrance',
-    titleHi: '30 फीट मुख्य प्रवेश द्वार',
-    desc: 'Grand entrance gate with wide two-way blacktop road and planned security post.',
-    descHi: 'दोतरफा सुगम आवागमन हेतु 30 फीट चौड़ी पक्की डामर सड़क एवं सुरक्षा द्वार।',
-    tag: 'Entrance'
+    id: 'entrance',
+    title: '30ft Main Entrance Gate',
+    subtitle: 'Arterial Road Frontage & Security Checkpoint',
+    desc: 'Grand 30ft asphalt entrance boulevard connecting directly to Naini arterial corridor with ample clearance for two-way transit.',
+    image: 'https://images.unsplash.com/photo-1541888946425-d0fbb18086f6?q=80&w=1600&auto=format&fit=crop',
+    hotspots: [
+      { x: '25%', y: '45%', label: '30ft Main Avenue Road', info: 'Asphalt blacktop with underground drainage alignment.' },
+      { x: '70%', y: '35%', label: 'Gated Security Booth', info: 'Planned 24/7 boom-barrier entrance kiosk.' },
+    ]
   },
   {
-    id: 2,
-    x: 42,
-    y: 40,
-    title: 'Sector A: East-Facing Villa Plots',
-    titleHi: 'सेक्टर ए: पूर्वाभिमुख विला प्लॉट',
-    desc: 'Auspicious East-facing demarcated plots (111 - 167 Gaj) receiving prime morning sun.',
-    descHi: 'प्रातःकालीन सूर्य की किरणों से परिपूर्ण 111 से 167 गज़ के वास्तु-सम्मत आवासीय प्लॉट।',
-    tag: '111-167 Gaj'
+    id: 'sector-a',
+    title: 'Sector A • East Facing 111 - 167 Gaj Plots',
+    subtitle: 'Golden Morning Sun & Vastu Orientation',
+    desc: 'Prime residential row facing East towards the morning sun, pre-demarcated with surveyor cornerstones and individual plot numbering.',
+    image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1600&auto=format&fit=crop',
+    hotspots: [
+      { x: '35%', y: '55%', label: 'Plot #102 Demarcation Stone', info: '30ft × 40ft (133 Gaj) surveyor-verified concrete pillar.' },
+      { x: '75%', y: '50%', label: 'Plot #105 Corner Option', info: '167 Gaj North-East Ishan cone plot.' },
+    ]
   },
   {
-    id: 3,
-    x: 65,
-    y: 60,
-    title: 'Sector B: North-Facing Grand Plots',
-    titleHi: 'सेक्टर बी: उत्तराभिमुख भव्य भूखंड',
-    desc: 'Spacious 133 – 222+ Gaj plots along internal 25ft sector roads for independent homes.',
-    descHi: '25 फीट आंतरिक सड़क पर स्वतंत्र मकान निर्माण हेतु 133 से 222+ गज़ के प्लॉट।',
-    tag: '133-222+ Gaj'
+    id: 'sector-b',
+    title: 'Sector B • 25ft Internal Road & Park Facing',
+    subtitle: 'Serene Residential Enclave with Green Buffer',
+    desc: 'Tranquil internal avenue offering 133 to 222+ Gaj plots situated opposite the dedicated tree plantation buffer belt.',
+    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600&auto=format&fit=crop',
+    hotspots: [
+      { x: '45%', y: '60%', label: '25ft Internal Sector Road', info: 'Quiet residential street with solar street lighting conduits.' },
+      { x: '80%', y: '40%', label: 'Green Buffer Plantation', info: 'Native avenue trees for shade, fresh air, and birdsong.' },
+    ]
+  }
+];
+
+const viewpointsHi = [
+  {
+    id: 'entrance',
+    title: '30 फीट चौड़ा मुख्य प्रवेश द्वार',
+    subtitle: 'मुख्य सड़क से सीधा संपर्क एवं सुरक्षा चेकपॉइंट',
+    desc: 'नैनी के मुख्य संपर्क मार्ग से जुड़ी 30 फीट चौड़ी पक्की डामर सड़क, जहां दोतरफा वाहनों का आवागमन अत्यंत सुगम है।',
+    image: 'https://images.unsplash.com/photo-1541888946425-d0fbb18086f6?q=80&w=1600&auto=format&fit=crop',
+    hotspots: [
+      { x: '25%', y: '45%', label: '30 फीट मुख्य डामर सड़क', info: 'अंडरग्राउंड जल निकासी के साथ चौड़ा बुलेवार्ड।' },
+      { x: '70%', y: '35%', label: 'गेटेड सुरक्षा द्वार', info: '24/7 सुरक्षा कर्मी एवं बूम बैरियर योजना।' },
+    ]
   },
   {
-    id: 4,
-    x: 82,
-    y: 35,
-    title: 'Green Buffer Zone & Park',
-    titleHi: 'ग्रीन बफर जोन एवं पार्क',
-    desc: 'Open landscaped breathing space and tree-lined walkway ensuring clean environment.',
-    descHi: 'स्वच्छ वायु और शांतिपूर्ण वातावरण हेतु विकसित खुला ग्रीन एरिया व वॉकिंग ट्रैक।',
-    tag: 'Eco Buffer'
+    id: 'sector-a',
+    title: 'सेक्टर ए • पूर्वाभिमुख 111 - 167 गज़ भूखंड',
+    subtitle: 'प्रातःकालीन सूर्योदय एवं उत्तम वास्तु दिशा',
+    desc: 'सूर्योदय की किरणों से आलोकित पूर्वाभिमुख भूखंड, जहां पक्के कंक्रीट पिलर द्वारा पैमाइश पूर्ण कर ली गई है।',
+    image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1600&auto=format&fit=crop',
+    hotspots: [
+      { x: '35%', y: '55%', label: 'प्लॉट #102 पैमाइश पिलर', info: '30ft × 40ft (133 गज़) पक्का सीमांकन पिलर।' },
+      { x: '75%', y: '50%', label: 'प्लॉट #105 कॉर्नर विकल्प', info: '167 गज़ ईशान कोण भूखंड।' },
+    ]
+  },
+  {
+    id: 'sector-b',
+    title: 'सेक्टर बी • 25 फीट सड़क एवं पार्क फेसिंग',
+    subtitle: 'हरियाली से परिपूर्ण शांत आवासीय वातावरण',
+    desc: '25 फीट चौड़ी आंतरिक सड़क पर स्थित 133 से 222+ गज़ के विशाल भूखंड, सामने हरित वृक्षारोपण बेल्ट।',
+    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600&auto=format&fit=crop',
+    hotspots: [
+      { x: '45%', y: '60%', label: '25 फीट आंतरिक सड़क', info: 'स्ट्रीट लाइट वायरिंग एवं शांतिपूर्ण कॉलोनी।' },
+      { x: '80%', y: '40%', label: 'ग्रीन बफर वृक्षारोपण', info: 'स्वच्छ वायु और छायादार वृक्षों का वातावरण।' },
+    ]
   }
 ];
 
 export default function VirtualTour360() {
-  const { openEnquiry, openSiteVisit } = useModal();
+  const { openSiteVisit } = useModal();
   const { isHindi } = useLanguage();
-  const [selectedHotspot, setSelectedHotspot] = useState(hotspots[1]);
-  const [panOffset, setPanOffset] = useState(0);
+  const viewpoints = isHindi ? viewpointsHi : viewpointsEn;
+  const [activeVpIndex, setActiveVpIndex] = useState(0);
+  const [activeHotspot, setActiveHotspot] = useState(null);
 
-  const handlePanLeft = () => {
-    setPanOffset((prev) => Math.min(prev + 15, 30));
-  };
-
-  const handlePanRight = () => {
-    setPanOffset((prev) => Math.max(prev - 15, -30));
-  };
+  const currentVp = viewpoints[activeVpIndex];
 
   return (
-    <section className="py-20 bg-rovis-bg dark:bg-[#070D14] transition-colors border-y border-rovis-border dark:border-gray-800">
+    <section className="py-20 bg-white transition-colors border-y border-rovis-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        {/* Section Header */}
+        <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="inline-flex items-center gap-2 mb-2">
             <RotateCw className="w-4 h-4 text-rovis-accent animate-spin-slow" />
-            <span className="text-xs font-semibold tracking-[0.25em] uppercase text-rovis-accent">
-              {isHindi ? '360° वर्चुअल साइट विजुअलाइज़र' : '360° Interactive Virtual Site Tour'}
+            <span className="text-xs font-bold tracking-[0.25em] uppercase text-rovis-accent">
+              {isHindi ? 'इंटरेक्टिव वर्चुअल साइट वॉकथ्रू' : 'Interactive Virtual Site Walkthrough'}
             </span>
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-rovis-primary dark:text-white">
-            {isHindi ? 'रोविस रॉयल सिटी 360° परिदृश्य' : 'ROVIS ROYAL CITY VIRTUAL TOUR'}
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-rovis-primary">
+            {isHindi ? 'घर बैठे करें रोविस रॉयल सिटी का 360° भ्रमण' : 'EXPLORE THE ENCLAVE DIGITALLY'}
           </h2>
-          <p className="mt-2 text-xs sm:text-sm text-rovis-muted max-w-xl mx-auto">
+          <p className="mt-3 text-xs sm:text-sm text-rovis-muted max-w-2xl mx-auto">
             {isHindi
-              ? 'इंटरएक्टिव पैनोरमा में घूमें और विभिन्न सेक्टरों, 30 फीट सड़कों तथा ग्रीन बफर के हॉटस्पॉट पर क्लिक करके विस्तार से देखें:'
-              : 'Pan across our actual plotted development vista and click on marked landmark pins to inspect plot sectors and road access:'}
+              ? 'प्रवेश द्वार से लेकर आंतरिक सड़कों और विभिन्न सेक्टरों के दृश्य देखें। किसी भी हॉटस्पॉट पर क्लिक करके मौके की विस्तृत जानकारी प्राप्त करें:'
+              : 'Switch between key vantage points of Rovis Royal City below. Click on interactive hotspots to inspect road widths, boundary pillars, and green buffer alignments.'}
           </p>
         </div>
 
-        {/* 360 Panorama Stage Container */}
-        <div className="relative rounded-3xl overflow-hidden border-2 border-rovis-border dark:border-gray-800 shadow-2xl bg-black min-h-[460px] sm:min-h-[520px]">
-          {/* Panoramic Image with transform panOffset */}
-          <div
-            className="absolute inset-0 w-[140%] -left-[20%] transition-transform duration-500 ease-out"
-            style={{ transform: `translateX(${panOffset}%)` }}
-          >
-            <img
-              src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=2400&auto=format&fit=crop"
-              alt="Rovis Royal City 360 Panorama"
-              className="w-full h-full object-cover object-center filter contrast-[1.05]"
+        {/* Viewpoint Navigation Tabs */}
+        <div className="flex flex-wrap items-center justify-center gap-2.5 mb-8">
+          {viewpoints.map((vp, idx) => (
+            <button
+              key={vp.id}
+              onClick={() => {
+                setActiveVpIndex(idx);
+                setActiveHotspot(null);
+              }}
+              className={`px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer ${
+                activeVpIndex === idx
+                  ? 'bg-rovis-accent text-white shadow-md'
+                  : 'bg-[#F8FAFC] text-rovis-text border border-rovis-border hover:border-rovis-accent'
+              }`}
+            >
+              {vp.title.split('•')[0]}
+            </button>
+          ))}
+        </div>
+
+        {/* Main 360° Interactive Canvas Box */}
+        <div className="relative rounded-3xl overflow-hidden border-2 border-rovis-border shadow-2xl bg-black min-h-[460px] sm:min-h-[520px]">
+          <AnimatePresence mode="wait">
+            <motion.img
+              key={currentVp.id}
+              src={currentVp.image}
+              alt={currentVp.title}
+              initial={{ opacity: 0, scale: 1.05 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.5 }}
+              className="w-full h-full object-cover absolute inset-0 filter brightness-90"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30" />
+          </AnimatePresence>
 
-            {/* Hotspot Pins */}
-            {hotspots.map((hs) => {
-              const isSelected = selectedHotspot?.id === hs.id;
-              return (
-                <div
-                  key={hs.id}
-                  style={{ left: `${hs.x}%`, top: `${hs.y}%` }}
-                  className="absolute -translate-x-1/2 -translate-y-1/2 z-20"
-                >
-                  <button
-                    onClick={() => setSelectedHotspot(hs)}
-                    className="relative flex items-center justify-center group cursor-pointer"
-                  >
-                    <span className="animate-ping absolute inline-flex h-8 w-8 rounded-full bg-amber-400 opacity-75" />
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white shadow-xl transition-all ${
-                      isSelected ? 'bg-rovis-accent scale-125 ring-4 ring-white' : 'bg-black/70 border-2 border-amber-400 hover:scale-110'
-                    }`}>
-                      <MapPin className="w-4 h-4" />
-                    </div>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
 
-                    <div className="absolute top-10 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black/85 text-white px-2.5 py-1 rounded-lg text-[10px] font-bold tracking-wider uppercase backdrop-blur-md opacity-90 border border-white/20">
-                      {isHindi ? hs.titleHi : hs.title}
-                    </div>
-                  </button>
+          {/* Top Bar Info Overlay */}
+          <div className="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none">
+            <div className="bg-black/70 backdrop-blur-md px-4 py-2 rounded-2xl border border-white/15 text-white">
+              <span className="text-[10px] uppercase font-bold text-rovis-champagne block">
+                {currentVp.subtitle}
+              </span>
+              <h3 className="font-serif text-sm sm:text-base font-bold">
+                {currentVp.title}
+              </h3>
+            </div>
+
+            <div className="bg-black/70 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15 text-[11px] text-white font-mono flex items-center gap-1.5">
+              <Compass className="w-3.5 h-3.5 text-rovis-accent" />
+              <span>{isHindi ? 'लाइव 360° मोड' : '360° Enclave View'}</span>
+            </div>
+          </div>
+
+          {/* Interactive Clickable Hotspots */}
+          {currentVp.hotspots.map((hs, i) => (
+            <div
+              key={hs.label}
+              style={{ top: hs.y, left: hs.x }}
+              className="absolute -translate-x-1/2 -translate-y-1/2 z-20"
+            >
+              <button
+                onClick={() => setActiveHotspot(activeHotspot === i ? null : i)}
+                className="relative group cursor-pointer"
+              >
+                <span className="animate-ping absolute inline-flex h-8 w-8 rounded-full bg-rovis-accent opacity-75" />
+                <div className="relative w-8 h-8 rounded-full bg-rovis-accent text-white flex items-center justify-center shadow-xl border-2 border-white group-hover:scale-110 transition-transform">
+                  <Eye className="w-4 h-4" />
                 </div>
-              );
-            })}
-          </div>
+              </button>
 
-          {/* Top Bar Indicators */}
-          <div className="absolute top-5 left-5 right-5 z-30 flex items-center justify-between pointer-events-none">
-            <div className="bg-black/70 backdrop-blur-md text-white px-4 py-2 rounded-full border border-white/20 text-xs font-semibold flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>{isHindi ? 'लाइव ऑन-साइट पैनोरमा' : 'Interactive On-Site Panorama'}</span>
-            </div>
-
-            <div className="bg-black/70 backdrop-blur-md text-rovis-champagne px-3.5 py-1.5 rounded-full border border-white/20 text-xs font-mono">
-              Naini • Sector A & B
-            </div>
-          </div>
-
-          {/* Bottom Pan Controls */}
-          <div className="absolute bottom-5 left-5 z-30 flex items-center gap-2">
-            <button
-              onClick={handlePanLeft}
-              aria-label="Pan Left"
-              className="p-3 rounded-full bg-black/70 hover:bg-rovis-accent text-white backdrop-blur-md border border-white/20 transition-colors cursor-pointer"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <span className="text-[11px] text-gray-300 bg-black/60 px-3 py-1.5 rounded-full backdrop-blur-md border border-white/10 hidden sm:inline">
-              {isHindi ? 'पैनोरमा घुमाने के लिए तीर दबाएं' : 'Click arrows to pan view'}
-            </span>
-            <button
-              onClick={handlePanRight}
-              aria-label="Pan Right"
-              className="p-3 rounded-full bg-black/70 hover:bg-rovis-accent text-white backdrop-blur-md border border-white/20 transition-colors cursor-pointer"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
-
-          {/* Bottom Right Floating Active Hotspot Card */}
-          <div className="absolute bottom-5 right-5 z-30 max-w-xs sm:max-w-sm w-full">
-            <AnimatePresence mode="wait">
-              {selectedHotspot && (
+              {/* Popover Card */}
+              {activeHotspot === i && (
                 <motion.div
-                  key={selectedHotspot.id}
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 15 }}
-                  className="bg-[#0C121D]/90 backdrop-blur-md p-4 sm:p-5 rounded-2xl border border-rovis-accent/40 text-white shadow-2xl"
+                  initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  className="absolute left-1/2 -translate-x-1/2 bottom-10 w-64 bg-white text-rovis-primary p-4 rounded-2xl shadow-2xl border border-rovis-accent/40 z-30 pointer-events-auto"
                 >
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="px-2.5 py-0.5 rounded-full bg-rovis-accent/20 text-rovis-champagne text-[10px] font-bold uppercase tracking-wider border border-rovis-accent/30">
-                      {selectedHotspot.tag}
-                    </span>
-                    <span className="text-[10px] text-gray-400 font-mono">Hotspot 0{selectedHotspot.id}</span>
-                  </div>
-
-                  <h4 className="font-serif text-base sm:text-lg font-bold text-white">
-                    {isHindi ? selectedHotspot.titleHi : selectedHotspot.title}
+                  <h4 className="font-serif text-xs font-bold text-rovis-primary">
+                    {hs.label}
                   </h4>
-
-                  <p className="text-xs text-gray-300 mt-1 leading-relaxed">
-                    {isHindi ? selectedHotspot.descHi : selectedHotspot.desc}
+                  <p className="text-[11px] text-rovis-muted mt-1 leading-snug">
+                    {hs.info}
                   </p>
-
-                  <div className="mt-3 pt-3 border-t border-white/15 flex items-center gap-2">
-                    <button
-                      onClick={() => openEnquiry({ name: `Virtual Tour Inquiry: ${selectedHotspot.title}` })}
-                      className="flex-1 py-2 px-3 rounded-lg bg-rovis-accent hover:bg-rovis-accent-hover text-white text-[11px] font-bold uppercase tracking-wider transition-colors text-center"
-                    >
-                      {isHindi ? 'पूछताछ करें' : 'Enquire'}
-                    </button>
-                    <button
-                      onClick={() => openSiteVisit({ name: `Site Visit: ${selectedHotspot.title}` })}
-                      className="flex-1 py-2 px-3 rounded-lg border border-white/20 hover:bg-white/10 text-white text-[11px] font-semibold uppercase tracking-wider transition-colors text-center"
-                    >
-                      {isHindi ? 'स्थल विजिट' : 'Book Visit'}
-                    </button>
-                  </div>
+                  <button
+                    onClick={() => setActiveHotspot(null)}
+                    className="mt-2 text-[10px] font-bold text-rovis-accent uppercase tracking-wider hover:underline block"
+                  >
+                    {isHindi ? 'बंद करें' : 'Close'}
+                  </button>
                 </motion.div>
               )}
-            </AnimatePresence>
+            </div>
+          ))}
+
+          {/* Bottom Bar Description & Booking Trigger */}
+          <div className="absolute bottom-6 left-6 right-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 text-white z-10">
+            <p className="text-xs text-gray-200 max-w-xl leading-relaxed bg-black/60 backdrop-blur-md p-3 rounded-xl border border-white/10">
+              {currentVp.desc}
+            </p>
+
+            <button
+              onClick={() => openSiteVisit({ name: `Tour for ${currentVp.title}` })}
+              className="px-6 py-3 rounded-full bg-rovis-accent hover:bg-rovis-accent-hover text-white text-xs font-bold tracking-widest uppercase transition-all shadow-lg flex items-center justify-center gap-2 flex-shrink-0 cursor-pointer"
+            >
+              <Calendar className="w-4 h-4" />
+              <span>{isHindi ? 'मौके पर विजिट करें' : 'Book Field Visit'}</span>
+            </button>
           </div>
         </div>
       </div>

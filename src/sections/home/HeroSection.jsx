@@ -10,7 +10,8 @@ import {
   ChevronRight,
   MapPin,
   Trees,
-  Maximize2
+  Maximize2,
+  CheckCircle2
 } from 'lucide-react';
 import { useModal } from '../../context/ModalContext';
 import { useLanguage } from '../../context/LanguageContext';
@@ -19,9 +20,11 @@ import { siteData } from '../../data/siteData';
 const heroSlides = [
   {
     id: 1,
-    image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=2000&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2000&auto=format&fit=crop',
     title: 'Rovis Royal City',
+    titleHi: 'रोविस रॉयल सिटी • नैनी',
     subtitle: 'Signature Plotted Community • 111 – 222+ Gaj',
+    subtitleHi: 'प्रमुख आवासीय कॉलोनी • 111 – 222+ गज़ भूखंड',
     location: 'Naini, Prayagraj',
     tag: 'Signature Enclave'
   },
@@ -29,7 +32,9 @@ const heroSlides = [
     id: 2,
     image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=2000&auto=format&fit=crop',
     title: 'Vastu-Harmonious Plots',
+    titleHi: 'वास्तु-सम्मत पूर्व व उत्तर मुखी प्लॉट',
     subtitle: 'Clear Demarcation • East & North Facing',
+    subtitleHi: 'पक्की पैमाइश • प्रातःकालीन सूर्य प्रकाश',
     location: 'Naini Residential Corridor',
     tag: 'Vastu Compliant'
   },
@@ -37,15 +42,19 @@ const heroSlides = [
     id: 3,
     image: 'https://images.unsplash.com/photo-1541888946425-d0fbb18086f6?q=80&w=2000&auto=format&fit=crop',
     title: '30ft Planned Avenues',
+    titleHi: '30 फीट चौड़ी पक्की सड़कें',
     subtitle: 'Wide Blacktop Roads & Structured Utilities',
+    subtitleHi: 'डामर रोड, नाली एवं विद्युतीकरण',
     location: 'Naini, Prayagraj',
     tag: 'Infrastructure'
   },
   {
     id: 4,
-    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2000&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2000&auto=format&fit=crop',
     title: 'Independent Villa Living',
+    titleHi: 'स्वतंत्र विला एवं मकान निर्माण',
     subtitle: 'Bespoke Architectural Land Parcels',
+    subtitleHi: 'पीढ़ियों के लिए स्थायी व सुरक्षित भूमि',
     location: 'Prayagraj South Expansion',
     tag: 'Villa Plots'
   },
@@ -53,7 +62,9 @@ const heroSlides = [
     id: 5,
     image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2000&auto=format&fit=crop',
     title: 'Green Breathing Buffers',
+    titleHi: 'हरियाली एवं शांत वातावरण',
     subtitle: 'Tranquil Surroundings with Swift Bridge Linkage',
+    subtitleHi: 'न्यू यमुना ब्रिज व मुख्य शहर से तीव्र संपर्क',
     location: 'Naini - Rewa Road Belt',
     tag: 'Serene Lifestyle'
   }
@@ -92,65 +103,66 @@ export default function HeroSection() {
 
   return (
     <section
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-rovis-deep text-white"
+      className="relative min-h-[92vh] lg:min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#FAF5EC] via-[#F6EFE5] to-[#EDE3D2] text-rovis-primary transition-colors"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      {/* Background Slides Carousel with Crossfade & Slow Ken-Burns Scale */}
-      <div className="absolute inset-0 overflow-hidden">
+      {/* Background Architectural Slides with Soft Luxury Light Filter */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <AnimatePresence mode="sync">
           <motion.div
             key={activeSlideData.id}
-            initial={{ opacity: 0, scale: 1.1 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, scale: 1.08 }}
+            animate={{ opacity: 0.18, scale: 1 }}
             exit={{ opacity: 0, scale: 1.02 }}
-            transition={{ duration: 1.4, ease: 'easeOut' }}
+            transition={{ duration: 1.5, ease: 'easeOut' }}
             className="absolute inset-0"
           >
             <img
               src={activeSlideData.image}
               alt={activeSlideData.title}
-              className="w-full h-full object-cover object-center"
+              className="w-full h-full object-cover object-center filter saturate-125"
             />
           </motion.div>
         </AnimatePresence>
 
-        {/* Layered cinematic vignettes with subtle Kesar & Peacock Indigo undertones */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#060E18] via-[#060E18]/70 to-[#060E18]/45" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#060E18]/95 via-[#060E18]/50 to-transparent" />
+        {/* Luminous Warm Light Mesh Gradients & Jali Texture */}
+        <div className="absolute inset-0 bg-jali-pattern opacity-25" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#FAF5EC] via-[#FAF5EC]/80 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#FAF5EC] via-[#FAF5EC]/70 to-transparent" />
       </div>
 
-      {/* Decorative Traditional Golden Glows */}
-      <div className="absolute top-1/4 left-10 w-80 h-80 bg-rovis-accent/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-rovis-terracotta/15 rounded-full blur-3xl pointer-events-none" />
+      {/* Decorative Warm Gold Ambient Glow Spheres */}
+      <div className="absolute top-20 left-10 w-96 h-96 bg-rovis-accent/12 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-10 right-10 w-96 h-96 bg-amber-400/10 rounded-full blur-3xl pointer-events-none" />
 
       {/* Main Content Container */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-24 lg:pt-36 lg:pb-28 w-full flex flex-col justify-center min-h-screen">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20 lg:pt-36 lg:pb-24 w-full flex flex-col justify-center min-h-[92vh] lg:min-h-screen">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
           {/* Left Column: Brand Typography & Headlines */}
-          <div className="lg:col-span-8 max-w-3xl">
-            {/* Indian Heritage Eyebrow */}
+          <div className="lg:col-span-7 max-w-3xl">
+            {/* Elegant Light Pill Eyebrow */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
-              className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-rovis-accent/30 mb-6 shadow-sm"
+              className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-rovis-accent/35 mb-6 shadow-xs"
             >
-              <span className="w-2 h-2 rounded-full bg-rovis-accent animate-pulse" />
-              <span className="text-[11px] sm:text-xs font-semibold tracking-[0.25em] uppercase text-rovis-champagne">
+              <span className="w-2.5 h-2.5 rounded-full bg-rovis-accent animate-pulse" />
+              <span className="text-[11px] sm:text-xs font-bold tracking-[0.25em] uppercase text-rovis-accent">
                 {t('hero.eyebrow', 'Rovis Builder & Developers Pvt. Ltd.')}
               </span>
-              <span className="text-[10px] text-rovis-accent/90 border-l border-white/20 pl-2.5 hidden sm:inline">
+              <span className="text-[10px] font-bold text-rovis-muted border-l border-rovis-border pl-2.5 hidden sm:inline">
                 {t('hero.locationTag', 'प्रयागराज • Naini')}
               </span>
             </motion.div>
 
-            {/* Large Editorial Headline with Indian Royal Serif */}
+            {/* Large Editorial Headline in Slate Obsidian */}
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.25 }}
-              className="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1] text-white"
+              className="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.1] text-rovis-primary"
             >
               {t('hero.headlineLine1', 'BUILD YOUR FUTURE')} <br />
               <span className="gold-gradient-text italic font-normal">
@@ -159,17 +171,17 @@ export default function HeroSection() {
               {t('hero.headlineLine3', 'FOUNDATION.')}
             </motion.h1>
 
-            {/* Supporting Brand Paragraph */}
+            {/* Supporting Brand Paragraph in Warm Slate */}
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.45 }}
-              className="mt-6 text-base sm:text-lg lg:text-xl text-gray-300 font-light leading-relaxed max-w-2xl"
+              className="mt-6 text-base sm:text-lg lg:text-xl text-[#334155] font-normal leading-relaxed max-w-2xl"
             >
               {t('hero.subheadline', 'Discover thoughtfully planned, Vastu-harmonious residential plots (111 – 222+ Gaj) in strategically located, high-growth communities across Prayagraj.')}
             </motion.p>
 
-            {/* CTA Buttons */}
+            {/* CTA Buttons in Radiant Gold & White Luxury */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -178,7 +190,7 @@ export default function HeroSection() {
             >
               <button
                 onClick={scrollToProjects}
-                className="px-8 py-4 rounded-full bg-rovis-accent hover:bg-rovis-accent-hover text-white text-xs font-semibold tracking-widest uppercase transition-all duration-300 shadow-xl hover:shadow-2xl hover:-translate-y-0.5 flex items-center justify-center gap-2 group cursor-pointer"
+                className="px-8 py-4 rounded-full bg-rovis-accent hover:bg-rovis-accent-hover text-white text-xs font-bold tracking-widest uppercase transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 flex items-center justify-center gap-2 group cursor-pointer"
               >
                 <Compass className="w-4 h-4 group-hover:rotate-45 transition-transform" />
                 <span>{t('hero.exploreBtn', 'Explore Plots & Land')}</span>
@@ -186,9 +198,9 @@ export default function HeroSection() {
 
               <button
                 onClick={() => openEnquiry()}
-                className="px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold tracking-widest uppercase transition-all duration-300 backdrop-blur-sm border border-white/20 hover:border-rovis-accent/60 flex items-center justify-center gap-2 cursor-pointer"
+                className="px-8 py-4 rounded-full bg-white hover:bg-[#FAF6EE] text-rovis-primary text-xs font-bold tracking-widest uppercase transition-all duration-300 border-2 border-[#D8C7AA] hover:border-rovis-accent flex items-center justify-center gap-2 shadow-xs cursor-pointer"
               >
-                <Sparkles className="w-4 h-4 text-rovis-champagne" />
+                <Sparkles className="w-4 h-4 text-rovis-accent" />
                 <span>{t('hero.enquireBtn', 'Direct Developer Enquiry')}</span>
               </button>
             </motion.div>
@@ -198,142 +210,111 @@ export default function HeroSection() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.8 }}
-              className="mt-10 pt-6 border-t border-white/15 flex flex-wrap items-center gap-6 sm:gap-8 text-xs text-gray-300"
+              className="mt-10 pt-6 border-t border-[#E2D8C6] flex flex-wrap items-center gap-6 sm:gap-8 text-xs font-semibold text-rovis-text"
             >
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-rovis-accent" />
+                <ShieldCheck className="w-4 h-4 text-emerald-600" />
                 <span>{t('hero.trustDemarcation', 'Clear Demarcation (पक्की पैमाइश)')}</span>
               </div>
               <div className="flex items-center gap-2">
-                <Sun className="w-4 h-4 text-amber-400" />
+                <Sun className="w-4 h-4 text-amber-500" />
                 <span>{t('hero.trustVastu', 'Vastu-Aligned East/North Facing')}</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-rovis-champagne" />
+                <span className="w-2 h-2 rounded-full bg-rovis-accent" />
                 <span>{t('hero.trustEst', 'Established in 2016')}</span>
               </div>
             </motion.div>
           </div>
 
-          {/* Right Column: Floating Property Spotlight Card & Carousel Controls */}
-          <div className="lg:col-span-4 hidden lg:flex flex-col items-end justify-end">
+          {/* Right Column: Floating Property Spotlight Card & Live Slider in Clean Luxury Styling */}
+          <div className="lg:col-span-5 hidden lg:flex flex-col items-end justify-center">
             <motion.div
               key={activeSlideData.id}
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5 }}
-              className="p-5 rounded-2xl bg-[#0F1722]/85 backdrop-blur-md border border-rovis-accent/30 shadow-2xl max-w-sm w-full"
+              className="p-6 sm:p-7 rounded-3xl bg-white/95 backdrop-blur-md border-2 border-[#E2D8C6] shadow-xl max-w-md w-full relative overflow-hidden"
             >
-              <div className="flex items-center justify-between mb-3">
-                <span className="px-2.5 py-1 rounded-full bg-rovis-accent/20 text-rovis-champagne text-[10px] font-bold uppercase tracking-wider border border-rovis-accent/30">
+              {/* Subtle Gold Accent Top Strip */}
+              <div className="h-1.5 w-full bg-gradient-to-r from-rovis-accent via-amber-400 to-rovis-accent absolute top-0 left-0" />
+
+              <div className="flex items-center justify-between mb-4 pt-1">
+                <span className="px-3 py-1 rounded-full bg-rovis-gold-light text-rovis-accent text-[11px] font-bold uppercase tracking-wider border border-rovis-accent/30">
                   {activeSlideData.tag}
                 </span>
-                <span className="text-[11px] text-gray-400 font-mono">
+                <span className="text-xs text-rovis-muted font-mono font-bold">
                   0{currentSlide + 1} / 0{heroSlides.length}
                 </span>
               </div>
 
-              <h3 className="font-serif text-lg font-bold text-white">
-                {activeSlideData.title}
+              {/* Slide Thumbnail */}
+              <div className="relative rounded-2xl overflow-hidden aspect-16/9 mb-4 border border-rovis-border shadow-xs">
+                <img
+                  src={activeSlideData.image}
+                  alt={activeSlideData.title}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                <div className="absolute bottom-2.5 left-3 right-3 text-white flex items-center justify-between text-xs">
+                  <span className="font-semibold">{activeSlideData.location}</span>
+                  <span className="text-[10px] font-bold bg-black/50 px-2 py-0.5 rounded backdrop-blur-xs">
+                    Prayagraj
+                  </span>
+                </div>
+              </div>
+
+              <h3 className="font-serif text-xl font-bold text-rovis-primary">
+                {isHindi ? activeSlideData.titleHi : activeSlideData.title}
               </h3>
-              <p className="text-xs text-rovis-champagne mt-0.5">
-                {activeSlideData.subtitle}
+              <p className="text-xs text-rovis-muted mt-1 leading-relaxed">
+                {isHindi ? activeSlideData.subtitleHi : activeSlideData.subtitle}
               </p>
 
-              <div className="mt-3 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-gray-400">
-                <span className="flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-rovis-accent" />
-                  {activeSlideData.location}
-                </span>
+              <div className="mt-5 pt-4 border-t border-rovis-border flex items-center justify-between">
+                <button
+                  onClick={() => openEnquiry({ name: activeSlideData.title })}
+                  className="text-xs font-bold uppercase tracking-wider text-rovis-accent hover:text-rovis-primary transition-colors cursor-pointer"
+                >
+                  {isHindi ? 'विवरण पूछें →' : 'Enquire Enclave →'}
+                </button>
+
+                {/* Slider Arrows */}
+                <div className="flex items-center gap-1.5">
+                  <button
+                    onClick={handlePrev}
+                    aria-label="Previous Slide"
+                    className="p-2 rounded-full bg-rovis-bg hover:bg-rovis-accent hover:text-white text-rovis-primary transition-colors border border-rovis-border cursor-pointer shadow-xs"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={handleNext}
+                    aria-label="Next Slide"
+                    className="p-2 rounded-full bg-rovis-bg hover:bg-rovis-accent hover:text-white text-rovis-primary transition-colors border border-rovis-border cursor-pointer shadow-xs"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             </motion.div>
 
-            {/* Thumbnail Navigation Row */}
-            <div className="mt-4 flex items-center gap-2">
-              <button
-                onClick={handlePrev}
-                aria-label="Previous Slide"
-                className="p-2 rounded-full bg-white/10 hover:bg-rovis-accent text-white transition-colors border border-white/15 cursor-pointer"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-
-              <div className="flex items-center gap-1.5 px-2">
-                {heroSlides.map((slide, idx) => (
-                  <button
-                    key={slide.id}
-                    onClick={() => setCurrentSlide(idx)}
-                    aria-label={`Go to slide ${idx + 1}`}
-                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                      currentSlide === idx
-                        ? 'w-8 bg-rovis-accent shadow-sm'
-                        : 'w-2 bg-white/30 hover:bg-white/60'
-                    }`}
-                  />
-                ))}
-              </div>
-
-              <button
-                onClick={handleNext}
-                aria-label="Next Slide"
-                className="p-2 rounded-full bg-white/10 hover:bg-rovis-accent text-white transition-colors border border-white/15 cursor-pointer"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
+            {/* Slider Dots */}
+            <div className="mt-4 flex items-center gap-2 pr-2">
+              {heroSlides.map((s, idx) => (
+                <button
+                  key={s.id}
+                  onClick={() => setCurrentSlide(idx)}
+                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                    currentSlide === idx ? 'w-8 bg-rovis-accent' : 'w-2 bg-[#D4C4AA]'
+                  }`}
+                  aria-label={`Go to slide ${idx + 1}`}
+                />
+              ))}
             </div>
           </div>
         </div>
       </div>
-
-      {/* Mobile / Tablet Carousel Indicators & Controls */}
-      <div className="lg:hidden absolute bottom-20 left-4 right-4 z-20 flex items-center justify-between bg-[#0F1722]/80 backdrop-blur-md p-3 rounded-2xl border border-white/10">
-        <div className="truncate pr-2">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-rovis-accent block">
-            {activeSlideData.tag}
-          </span>
-          <span className="text-xs font-semibold text-white truncate block">
-            {activeSlideData.title} • {activeSlideData.location}
-          </span>
-        </div>
-
-        <div className="flex items-center gap-1 flex-shrink-0">
-          <button
-            onClick={handlePrev}
-            aria-label="Previous Slide"
-            className="p-1.5 rounded-full bg-white/10 text-white"
-          >
-            <ChevronLeft className="w-3.5 h-3.5" />
-          </button>
-          <span className="text-[10px] font-mono text-gray-300 px-1">
-            {currentSlide + 1}/{heroSlides.length}
-          </span>
-          <button
-            onClick={handleNext}
-            aria-label="Next Slide"
-            className="p-1.5 rounded-full bg-white/10 text-white"
-          >
-            <ChevronRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
-      </div>
-
-      {/* Subtle Scroll Down Prompt */}
-      <motion.button
-        onClick={scrollToProjects}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 0.8 }}
-        aria-label="Scroll down"
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1 text-[10px] tracking-[0.25em] uppercase text-gray-400 hover:text-white transition-colors group cursor-pointer"
-      >
-        <span>{t('hero.scrollPrompt', 'Scroll To Explore')}</span>
-        <motion.div
-          animate={{ y: [0, 5, 0] }}
-          transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-        >
-          <ArrowDown className="w-3.5 h-3.5 text-rovis-accent" />
-        </motion.div>
-      </motion.button>
     </section>
   );
 }

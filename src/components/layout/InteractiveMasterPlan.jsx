@@ -51,18 +51,18 @@ export default function InteractiveMasterPlan() {
   });
 
   return (
-    <section className="py-20 bg-white dark:bg-[#0A101A] transition-colors border-y border-rovis-border dark:border-gray-800">
+    <section className="py-20 bg-white transition-colors border-y border-rovis-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
           <div>
             <div className="inline-flex items-center gap-2 mb-2">
               <Compass className="w-4 h-4 text-rovis-accent" />
-              <span className="text-xs font-semibold tracking-[0.25em] uppercase text-rovis-accent">
+              <span className="text-xs font-bold tracking-[0.25em] uppercase text-rovis-accent">
                 {t('masterPlan.eyebrow', 'Interactive Layout Explorer • अभिन्यास मानचित्र')}
               </span>
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-rovis-primary dark:text-white">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-rovis-primary">
               {t('masterPlan.title', 'ROVIS ROYAL CITY MASTER LAYOUT')}
             </h2>
             <p className="mt-2 text-xs sm:text-sm text-rovis-muted max-w-xl">
@@ -72,7 +72,7 @@ export default function InteractiveMasterPlan() {
 
           {/* Filter Pills */}
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-xs font-semibold text-rovis-muted mr-1 hidden sm:inline flex items-center gap-1">
+            <span className="text-xs font-bold text-rovis-muted mr-1 hidden sm:inline flex items-center gap-1">
               <Filter className="w-3.5 h-3.5" /> Filter:
             </span>
             {[
@@ -84,10 +84,10 @@ export default function InteractiveMasterPlan() {
               <button
                 key={f.id}
                 onClick={() => setFilterFacing(f.id)}
-                className={`px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
+                className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                   filterFacing === f.id
                     ? 'bg-rovis-accent text-white shadow-md'
-                    : 'bg-rovis-bg dark:bg-[#121A28] text-rovis-muted hover:text-rovis-primary dark:hover:text-white border border-rovis-border dark:border-gray-800'
+                    : 'bg-rovis-bg text-rovis-muted hover:text-rovis-primary border border-rovis-border'
                 }`}
               >
                 {f.label}
@@ -99,21 +99,21 @@ export default function InteractiveMasterPlan() {
         {/* Interactive Master Grid Map & Sidebar Inspector */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Main Visual Layout Map Box */}
-          <div className="lg:col-span-8 bg-rovis-bg dark:bg-[#070D14] p-6 sm:p-8 rounded-3xl border-2 border-rovis-border dark:border-gray-800 shadow-xl relative overflow-hidden">
+          <div className="lg:col-span-8 bg-[#F8FAFC] p-6 sm:p-8 rounded-3xl border-2 border-rovis-border shadow-md relative overflow-hidden">
             {/* Top North Indicator */}
-            <div className="flex items-center justify-between mb-6 pb-4 border-b border-rovis-border/80 dark:border-gray-800">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rovis-primary dark:text-white">
+            <div className="flex items-center justify-between mb-6 pb-4 border-b border-rovis-border/80">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rovis-primary">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
                 <span>Sector A & B Layout • Naini, Prayagraj</span>
               </div>
-              <div className="flex items-center gap-2 text-xs font-mono text-rovis-accent bg-white dark:bg-[#121A28] px-3 py-1.5 rounded-full border border-rovis-border dark:border-gray-700 shadow-xs">
+              <div className="flex items-center gap-2 text-xs font-mono text-rovis-accent bg-white px-3 py-1.5 rounded-full border border-rovis-border shadow-xs">
                 <Sun className="w-3.5 h-3.5 text-amber-500" />
                 <span>↑ NORTH (उत्तर)</span>
               </div>
             </div>
 
             {/* Road Label Top */}
-            <div className="w-full bg-[#182333] text-rovis-champagne text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-center py-2 rounded-xl mb-4 shadow-inner border border-white/10">
+            <div className="w-full bg-[#182333] text-rovis-champagne text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-center py-2 rounded-xl mb-4 shadow-inner">
               ━━ 30 FT WIDE MAIN ENTRANCE BOULEVARD ━━
             </div>
 
@@ -130,12 +130,12 @@ export default function InteractiveMasterPlan() {
                     onClick={() => setSelectedPlot(plot)}
                     className={`relative p-3.5 rounded-2xl border-2 text-left transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[110px] ${
                       isSelected
-                        ? 'bg-rovis-accent text-white border-rovis-accent ring-4 ring-rovis-accent/25 scale-[1.03] shadow-xl z-10'
+                        ? 'bg-rovis-accent text-white border-rovis-accent ring-4 ring-rovis-accent/25 scale-[1.03] shadow-lg z-10'
                         : isReserved
-                        ? 'bg-gray-200 dark:bg-gray-900 border-gray-300 dark:border-gray-800 opacity-50 cursor-not-allowed'
+                        ? 'bg-gray-100 border-gray-200 opacity-50 cursor-not-allowed text-gray-400'
                         : isMatchFilter
-                        ? 'bg-white dark:bg-[#0F1722] border-rovis-border dark:border-gray-700 text-rovis-primary dark:text-gray-200 hover:border-rovis-accent hover:shadow-md'
-                        : 'bg-white/40 dark:bg-[#0F1722]/40 border-dashed border-gray-300 dark:border-gray-800 opacity-40'
+                        ? 'bg-white border-rovis-border text-rovis-primary hover:border-rovis-accent hover:shadow-md'
+                        : 'bg-white/40 border-dashed border-gray-200 opacity-40'
                     }`}
                   >
                     <div>
@@ -145,7 +145,7 @@ export default function InteractiveMasterPlan() {
                         </span>
                         {plot.isCorner && (
                           <span className={`text-[9px] font-bold uppercase px-1.5 py-0.5 rounded ${
-                            isSelected ? 'bg-white/20 text-white' : 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
+                            isSelected ? 'bg-white/20 text-white' : 'bg-amber-500/15 text-amber-700'
                           }`}>
                             Corner
                           </span>
@@ -166,7 +166,7 @@ export default function InteractiveMasterPlan() {
             </div>
 
             {/* Internal 25ft Sector Road */}
-            <div className="w-full bg-[#182333] text-gray-400 text-[10px] font-mono uppercase tracking-[0.2em] text-center py-1.5 rounded-lg mb-6 border border-white/5">
+            <div className="w-full bg-[#182333] text-gray-300 text-[10px] font-mono uppercase tracking-[0.2em] text-center py-1.5 rounded-lg mb-6 shadow-inner">
               ━━ 25 FT SECTOR ROAD & STORM DRAINAGE ━━
             </div>
 
@@ -182,10 +182,10 @@ export default function InteractiveMasterPlan() {
                     onClick={() => setSelectedPlot(plot)}
                     className={`relative p-3.5 rounded-2xl border-2 text-left transition-all duration-200 cursor-pointer flex flex-col justify-between min-h-[105px] ${
                       isSelected
-                        ? 'bg-rovis-accent text-white border-rovis-accent ring-4 ring-rovis-accent/25 scale-[1.03] shadow-xl z-10'
+                        ? 'bg-rovis-accent text-white border-rovis-accent ring-4 ring-rovis-accent/25 scale-[1.03] shadow-lg z-10'
                         : isMatchFilter
-                        ? 'bg-white dark:bg-[#0F1722] border-rovis-border dark:border-gray-700 text-rovis-primary dark:text-gray-200 hover:border-rovis-accent hover:shadow-md'
-                        : 'bg-white/40 dark:bg-[#0F1722]/40 border-dashed border-gray-300 dark:border-gray-800 opacity-40'
+                        ? 'bg-white border-rovis-border text-rovis-primary hover:border-rovis-accent hover:shadow-md'
+                        : 'bg-white/40 border-dashed border-gray-200 opacity-40'
                     }`}
                   >
                     <div>
@@ -194,7 +194,7 @@ export default function InteractiveMasterPlan() {
                           #{plot.number}
                         </span>
                         <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded ${
-                          isSelected ? 'bg-white/20 text-white' : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                          isSelected ? 'bg-white/20 text-white' : 'bg-emerald-500/15 text-emerald-700'
                         }`}>
                           Park Front
                         </span>
@@ -214,19 +214,19 @@ export default function InteractiveMasterPlan() {
             </div>
 
             {/* Bottom Legend */}
-            <div className="mt-6 pt-4 border-t border-rovis-border dark:border-gray-800 flex flex-wrap items-center justify-between text-xs text-rovis-muted gap-3">
+            <div className="mt-6 pt-4 border-t border-rovis-border flex flex-wrap items-center justify-between text-xs text-rovis-muted gap-3">
               <div className="flex items-center gap-4">
                 <span className="flex items-center gap-1.5">
-                  <span className="w-3 h-3 rounded bg-white dark:bg-[#0F1722] border border-rovis-accent" /> Available Plot
+                  <span className="w-3 h-3 rounded bg-white border border-rovis-accent" /> Available Plot
                 </span>
                 <span className="flex items-center gap-1.5">
                   <span className="w-3 h-3 rounded bg-amber-500/20 border border-amber-500" /> Corner Option
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="w-3 h-3 rounded bg-gray-300 dark:bg-gray-800" /> Reserved
+                  <span className="w-3 h-3 rounded bg-gray-200" /> Reserved
                 </span>
               </div>
-              <span className="text-[11px] font-medium text-rovis-accent">
+              <span className="text-[11px] font-bold text-rovis-accent">
                 * Click on any plot to inspect details
               </span>
             </div>
@@ -242,71 +242,81 @@ export default function InteractiveMasterPlan() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -15 }}
                   transition={{ duration: 0.3 }}
-                  className="bg-white dark:bg-[#0F1722] p-6 sm:p-8 rounded-3xl border-2 border-rovis-accent/40 shadow-2xl space-y-6"
+                  className="bg-white p-6 sm:p-8 rounded-3xl border-2 border-rovis-accent/40 shadow-xl space-y-6"
                 >
-                  <div className="flex items-center justify-between pb-4 border-b border-rovis-border dark:border-gray-800">
+                  <div className="flex items-center justify-between pb-4 border-b border-rovis-border">
                     <div>
                       <span className="text-[10px] font-bold uppercase tracking-widest text-rovis-accent">
                         {t('masterPlan.selectedSubdivision', 'Selected Subdivision')}
                       </span>
-                      <h3 className="font-serif text-2xl font-bold text-rovis-primary dark:text-white mt-0.5">
+                      <h3 className="font-serif text-3xl font-bold text-rovis-primary mt-0.5">
                         Plot #{selectedPlot.number}
                       </h3>
                     </div>
-                    <span className="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase">
+                    <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${
+                      selectedPlot.status === 'Available'
+                        ? 'bg-emerald-500/15 text-emerald-700'
+                        : 'bg-amber-500/15 text-amber-700'
+                    }`}>
                       {selectedPlot.status}
                     </span>
                   </div>
 
-                  {/* Dimension Matrix */}
+                  {/* Key Metrics Grid */}
                   <div className="grid grid-cols-2 gap-3 text-xs">
-                    <div className="p-3 rounded-xl bg-rovis-bg dark:bg-[#16202E] border border-rovis-border dark:border-gray-800">
-                      <span className="text-rovis-muted block uppercase text-[10px] font-bold">{t('masterPlan.totalArea', 'Total Area')}</span>
-                      <span className="font-serif text-base font-bold text-rovis-primary dark:text-white mt-0.5 block">{selectedPlot.size}</span>
-                      <span className="text-rovis-accent font-semibold text-[11px]">≈ {selectedPlot.gaj}</span>
+                    <div className="p-3 rounded-xl bg-rovis-bg border border-rovis-border">
+                      <span className="text-rovis-muted block uppercase text-[10px] font-semibold">{t('masterPlan.sizeSqft', 'Size (Sq.Ft.)')}</span>
+                      <span className="font-serif text-base font-bold text-rovis-primary">{selectedPlot.size}</span>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-rovis-bg dark:bg-[#16202E] border border-rovis-border dark:border-gray-800">
-                      <span className="text-rovis-muted block uppercase text-[10px] font-bold">{t('masterPlan.dimensions', 'Dimensions')}</span>
-                      <span className="font-serif text-base font-bold text-rovis-primary dark:text-white mt-0.5 block">{selectedPlot.dimensions}</span>
-                      <span className="text-rovis-muted text-[11px]">Frontage × Depth</span>
+                    <div className="p-3 rounded-xl bg-rovis-bg border border-rovis-border">
+                      <span className="text-rovis-muted block uppercase text-[10px] font-semibold">{t('masterPlan.areaGaj', 'Area in Gaj (गज़)')}</span>
+                      <span className="font-serif text-base font-bold text-rovis-accent">{selectedPlot.gaj}</span>
+                    </div>
+
+                    <div className="p-3 rounded-xl bg-rovis-bg border border-rovis-border">
+                      <span className="text-rovis-muted block uppercase text-[10px] font-semibold">{t('masterPlan.dimensions', 'Dimensions')}</span>
+                      <span className="font-mono text-xs font-bold text-rovis-primary">{selectedPlot.dimensions}</span>
+                    </div>
+
+                    <div className="p-3 rounded-xl bg-rovis-bg border border-rovis-border">
+                      <span className="text-rovis-muted block uppercase text-[10px] font-semibold">{t('masterPlan.facing', 'Vastu Orientation')}</span>
+                      <span className="font-bold text-rovis-primary text-[11px]">{selectedPlot.facing}</span>
                     </div>
                   </div>
 
-                  {/* Vastu & Road Access Highlights */}
-                  <div className="space-y-2.5 text-xs text-rovis-text dark:text-gray-300">
-                    <div className="flex items-center justify-between py-2 border-b border-rovis-border/60 dark:border-gray-800">
-                      <span className="text-rovis-muted">{t('masterPlan.orientation', 'Orientation:')}</span>
-                      <span className="font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1">
-                        <Sun className="w-3.5 h-3.5" /> {selectedPlot.facing}
+                  <div className="space-y-2 text-xs text-rovis-text font-medium">
+                    <div className="flex items-center justify-between py-1.5 border-b border-rovis-border">
+                      <span className="text-rovis-muted">{t('masterPlan.roadAccess', 'Road Frontage')}</span>
+                      <span className="font-bold text-rovis-primary">{selectedPlot.road}</span>
+                    </div>
+                    <div className="flex items-center justify-between py-1.5 border-b border-rovis-border">
+                      <span className="text-rovis-muted">{t('masterPlan.type', 'Configuration')}</span>
+                      <span className="font-bold text-rovis-primary">{selectedPlot.type}</span>
+                    </div>
+                    <div className="flex items-center justify-between py-1.5">
+                      <span className="text-rovis-muted">{t('masterPlan.demarcation', 'On-Ground Demarcation')}</span>
+                      <span className="font-bold text-emerald-600 flex items-center gap-1">
+                        <CheckCircle className="w-3.5 h-3.5" /> Verified Stone
                       </span>
                     </div>
-
-                    <div className="flex items-center justify-between py-2 border-b border-rovis-border/60 dark:border-gray-800">
-                      <span className="text-rovis-muted">{t('masterPlan.roadAccess', 'Road Access:')}</span>
-                      <span className="font-bold text-rovis-primary dark:text-white">{selectedPlot.road}</span>
-                    </div>
-
-                    <div className="flex items-center justify-between py-2">
-                      <span className="text-rovis-muted">{t('masterPlan.category', 'Category:')}</span>
-                      <span className="font-bold text-rovis-accent">{selectedPlot.type}</span>
-                    </div>
                   </div>
 
-                  {/* CTAs for Selected Plot */}
+                  {/* Actions */}
                   <div className="pt-2 space-y-2.5">
                     <button
                       onClick={() => openEnquiry({ name: `Rovis Royal City - Plot #${selectedPlot.number} (${selectedPlot.size} / ${selectedPlot.gaj})` })}
-                      className="w-full py-3.5 rounded-full bg-rovis-accent hover:bg-rovis-accent-hover text-white text-xs font-semibold tracking-widest uppercase transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-3.5 rounded-full bg-rovis-accent hover:bg-rovis-accent-hover text-white text-xs font-bold tracking-widest uppercase transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
                     >
-                      <Sparkles className="w-4 h-4" /> {t('masterPlan.enquirePlot', 'Enquire for Plot')} #{selectedPlot.number}
+                      <Sparkles className="w-4 h-4" />
+                      <span>{t('masterPlan.enquireBtn', 'Enquire Plot #')}{selectedPlot.number}</span>
                     </button>
 
                     <button
                       onClick={() => openSiteVisit({ name: `Rovis Royal City - Plot #${selectedPlot.number}` })}
-                      className="w-full py-3 rounded-full border border-rovis-border dark:border-gray-700 text-rovis-text dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 text-xs font-semibold tracking-wider uppercase transition-colors cursor-pointer"
+                      className="w-full py-3 rounded-full border border-rovis-border text-rovis-text hover:bg-gray-50 text-xs font-bold tracking-wider uppercase transition-colors text-center cursor-pointer"
                     >
-                      {t('masterPlan.inspectOnSite', 'Inspect Plot on Site')}
+                      {t('masterPlan.visitBtn', 'Book Ground Site Visit')}
                     </button>
                   </div>
                 </motion.div>

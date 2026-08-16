@@ -73,13 +73,13 @@ const vastuDirectionsHi = [
   {
     id: 'east',
     name: 'पूर्वाभिमुख (East Facing)',
-    tag: 'सर्वाधिक मांग • परम शुभ',
+    tag: 'सर्वाधिक मांग • सूर्योदय ऊर्जा',
     color: 'border-amber-500',
-    description: 'प्रातःकाल की सूर्य किरणों का सीधा प्रवेश। परिवार में सुख-समृद्धि, उत्तम स्वास्थ्य एवं सकारात्मक ऊर्जा के संचार हेतु सर्वोत्तम माना गया है।',
+    description: 'प्रातःकालीन सूर्योदय की पावन किरणों से आलोकित। स्वास्थ्य, यश, पारिवारिक सुख-समृद्धि एवं सकारात्मक ऊर्जा के प्रवाह हेतु अत्यंत शुभ।',
     keyBenefits: [
-      'सुबह के समय प्राकृतिक धूप एवं शुद्ध प्रकाश की प्रचुरता',
-      'मुख्य द्वार और बरामदे के निर्माण के लिए आदर्श',
-      'पारिवारिक शांति एवं दीर्घायु हेतु उत्तम वास्तु'
+      'सुबह के समय भरपूर प्राकृतिक धूप एवं शुद्ध वायु',
+      'मुख्य द्वार, बैठक व लॉन निर्माण हेतु आदर्श स्थिति',
+      'सकारात्मक पारिवारिक वातावरण एवं सुख-शांति'
     ],
     roomPlacement: {
       entrance: 'पूर्व / ईशान कोण',
@@ -91,35 +91,35 @@ const vastuDirectionsHi = [
   {
     id: 'north',
     name: 'उत्तराभिमुख (North Facing)',
-    tag: 'कुबेर दिशा • धन एवं व्यापार वृद्धि',
+    tag: 'कुबेर दिशा • धन व समृद्धि',
     color: 'border-emerald-500',
-    description: 'धन के स्वामी भगवान कुबेर और बुध ग्रह द्वारा शासित दिशा। संतुलित प्राकृतिक प्रकाश एवं ग्रीष्म ऋतु में शीतलता प्रदान करती है।',
+    description: 'धन के अधिपति भगवान कुबेर एवं बुध ग्रह की दिशा। व्यवसाय, व्यापारिक उन्नति एवं शीतल, शांत प्राकृतिक प्रकाश से भरपूर।',
     keyBenefits: [
-      'बिना तेज धूप के पूरे दिन सुखद रोशनी',
-      'व्यापारिक सफलता और करियर में तरक्की हेतु शुभ',
-      'गर्मियों के दिनों में घर के अंदर ठंडक'
+      'वर्षभर सौम्य व सुखद प्राकृतिक प्रकाश',
+      'व्यापारिक लाभ व आर्थिक उन्नति हेतु श्रेष्ठ',
+      'ग्रीष्मकाल में घर का तापमान संतुलित व सुखद'
     ],
     roomPlacement: {
-      entrance: 'उत्तर / उत्तर-पूर्व',
-      pooja: 'ईशान कोण',
-      kitchen: 'आग्नेय कोण',
-      masterBed: 'नैऋत्य कोण'
+      entrance: 'उत्तर / ईशान कोण',
+      pooja: 'उत्तर-पूर्व कोना',
+      kitchen: 'दक्षिण-पूर्व (आग्नेय कोण)',
+      masterBed: 'दक्षिण-पश्चिम'
     }
   },
   {
     id: 'northeast',
-    name: 'ईशान कोण (North-East Facing)',
-    tag: 'देव स्थान • आत्मिक शांति एवं ज्ञान',
+    name: 'ईशान कोण (North-East Corner)',
+    tag: 'देव दिशा • शांति व प्रज्ञा',
     color: 'border-rovis-accent',
-    description: 'वास्तु शास्त्र का सर्वाधिक पवित्र कोण जहाँ चुंबकीय एवं सौर ऊर्जा का संगम होता है। पूजा-अर्चना और अध्ययन हेतु अत्यंत श्रेष्ठ।',
+    description: 'वास्तु शास्त्र में सबसे पावन एवं ऊर्जावान दिशा। चुंबकीय तरंगों का संगम स्थल जो आत्मिक शांति एवं बौद्धिक समृद्धि लाता है।',
     keyBenefits: [
-      'दिव्य प्राण ऊर्जा और प्रातःकालीन सूर्य का पूर्ण लाभ',
-      'घर के मंदिर एवं अध्ययन कक्ष हेतु सर्वोत्तम स्थान',
-      'प्रयागराज में उच्च पुनर्विक्रय मूल्य'
+      'दिव्य प्राण ऊर्जा एवं सूर्योदय की प्रथम किरणें',
+      'पूजा मंदिर, ध्यान कक्ष एवं अध्ययन हेतु सर्वोत्तम',
+      'प्रयागराज में कॉर्नर भूखंडों का उच्च रीसेल मूल्य'
     ],
     roomPlacement: {
-      entrance: 'उत्तर-पूर्व द्वार',
-      pooja: 'पवित्र ईशान कोण',
+      entrance: 'ईशान कोण',
+      pooja: 'पवित्र देव स्थान',
       kitchen: 'आग्नेय कोण',
       masterBed: 'नैऋत्य कोण'
     }
@@ -129,136 +129,166 @@ const vastuDirectionsHi = [
 export default function VastuCompassVisualizer() {
   const { openEnquiry } = useModal();
   const { t, isHindi } = useLanguage();
-  const vastuList = isHindi ? vastuDirectionsHi : vastuDirectionsEn;
-  const [selectedDir, setSelectedDir] = useState(vastuList[0]);
+  const [selectedDir, setSelectedDir] = useState('east');
+
+  const directions = isHindi ? vastuDirectionsHi : vastuDirectionsEn;
+  const current = directions.find((d) => d.id === selectedDir) || directions[0];
 
   return (
-    <section className="py-20 bg-white dark:bg-[#0A101A] transition-colors border-y border-rovis-border dark:border-gray-800">
+    <section className="py-20 bg-[#F8FAFC] transition-colors border-t border-rovis-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
+        {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-14">
           <div className="inline-flex items-center gap-2 mb-2">
-            <Sun className="w-4 h-4 text-amber-500" />
-            <span className="text-xs font-semibold tracking-[0.25em] uppercase text-rovis-accent">
-              {t('vastu.eyebrow', 'Vastu-Shastra Harmony • वास्तु सम्मत भूखंड')}
+            <Compass className="w-4 h-4 text-rovis-accent" />
+            <span className="text-xs font-bold tracking-[0.25em] uppercase text-rovis-accent">
+              {t('vastu.eyebrow', 'Ancient Vedic Architecture • वास्तु शास्त्र')}
             </span>
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-rovis-primary dark:text-white">
-            {t('vastu.title', 'VASTU & SUNLIGHT ORIENTATION')}
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-rovis-primary">
+            {t('vastu.title', 'VASTU & SUNLIGHT DIRECTION VISUALIZER')}
           </h2>
           <p className="mt-3 text-xs sm:text-sm text-rovis-muted max-w-xl mx-auto">
-            {t('vastu.subtitle', 'At Rovis, every plotted enclave is surveyed with cardinal alignments in mind — ensuring optimal sunlight, natural air ventilation, and auspicious living.')}
+            {t('vastu.subtitle', 'Explore cardinal alignments (East, North, North-East) available in Rovis Royal City for prosperity, morning sunlight, and holistic harmony.')}
           </p>
         </div>
 
-        {/* Direction Switcher Tabs */}
-        <div className="flex justify-center gap-3 mb-10 overflow-x-auto pb-2 scrollbar-none">
-          {vastuList.map((dir) => (
-            <button
-              key={dir.id}
-              onClick={() => setSelectedDir(dir)}
-              className={`px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap ${
-                selectedDir.id === dir.id
-                  ? 'bg-rovis-accent text-white shadow-lg scale-105'
-                  : 'bg-rovis-bg dark:bg-[#121A28] text-rovis-muted hover:text-rovis-primary dark:hover:text-white border border-rovis-border dark:border-gray-800'
-              }`}
-            >
-              {dir.name}
-            </button>
-          ))}
-        </div>
+        {/* 2-Column Split: Interactive Compass Visualizer & Room Layout Guide */}
+        <div className="bg-white rounded-3xl border border-rovis-border shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+          {/* Left Column: Interactive Cardinal Selector */}
+          <div className="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-rovis-border">
+            <div>
+              <div className="flex items-center justify-between pb-4 mb-6 border-b border-rovis-border">
+                <span className="text-xs font-bold uppercase tracking-widest text-rovis-accent">
+                  {t('vastu.selectOrientation', 'Select Plot Orientation')}
+                </span>
+                <span className="text-xs text-rovis-muted flex items-center gap-1 font-medium">
+                  <Sun className="w-3.5 h-3.5 text-amber-500" /> {t('vastu.sunlight', 'Sunlight Aligned')}
+                </span>
+              </div>
 
-        {/* Visualizer Card */}
-        <div className="bg-rovis-bg dark:bg-[#070D14] p-8 sm:p-12 rounded-3xl border-2 border-rovis-border dark:border-gray-800 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          {/* Left Details */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="flex items-center gap-3">
-              <span className="px-3.5 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 text-xs font-bold uppercase tracking-wider border border-amber-500/30">
-                {selectedDir.tag}
-              </span>
-            </div>
+              {/* 3 Direction Selection Buttons */}
+              <div className="space-y-3">
+                {directions.map((dir) => {
+                  const isSelected = selectedDir === dir.id;
+                  return (
+                    <button
+                      key={dir.id}
+                      onClick={() => setSelectedDir(dir.id)}
+                      className={`w-full p-4 rounded-2xl border-2 text-left transition-all duration-200 cursor-pointer flex items-center justify-between ${
+                        isSelected
+                          ? 'bg-rovis-gold-light border-rovis-accent shadow-md scale-[1.02]'
+                          : 'bg-white border-rovis-border hover:border-rovis-accent/60'
+                      }`}
+                    >
+                      <div>
+                        <span className="font-serif text-base font-bold text-rovis-primary block">
+                          {dir.name}
+                        </span>
+                        <span className="text-[11px] font-semibold text-rovis-accent mt-0.5 block">
+                          {dir.tag}
+                        </span>
+                      </div>
+                      <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors ${
+                        isSelected ? 'bg-rovis-accent text-white' : 'bg-gray-100 text-gray-400'
+                      }`}>
+                        <ArrowRight className="w-4 h-4" />
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
 
-            <h3 className="font-serif text-3xl font-bold text-rovis-primary dark:text-white">
-              {selectedDir.name}
-            </h3>
-
-            <p className="text-sm text-rovis-muted leading-relaxed">
-              {selectedDir.description}
-            </p>
-
-            <div className="space-y-2.5 pt-2">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-rovis-primary dark:text-gray-200">
-                {t('vastu.whyPrefer', 'Why Discerning Buyers Prefer This Orientation:')}
-              </h4>
-              {selectedDir.keyBenefits.map((b) => (
-                <div key={b} className="flex items-start gap-2.5 text-xs text-rovis-text dark:text-gray-300">
-                  <CheckCircle className="w-4 h-4 text-rovis-accent flex-shrink-0 mt-0.5" />
-                  <span>{b}</span>
-                </div>
-              ))}
-            </div>
-
-            {/* Room Placement Matrix */}
-            <div className="mt-6 pt-4 border-t border-rovis-border dark:border-gray-800">
-              <h4 className="text-[11px] font-bold uppercase tracking-widest text-rovis-accent mb-3">
-                {t('vastu.blueprintTitle', 'Recommended Vastu Spatial Blueprint:')}
-              </h4>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs text-center">
-                <div className="p-2.5 rounded-xl bg-white dark:bg-[#121A28] border border-rovis-border dark:border-gray-700">
-                  <span className="text-[10px] text-rovis-muted block uppercase">{t('vastu.mainGate', 'Main Gate')}</span>
-                  <span className="font-bold text-rovis-primary dark:text-white mt-0.5 block">{selectedDir.roomPlacement.entrance}</span>
-                </div>
-                <div className="p-2.5 rounded-xl bg-white dark:bg-[#121A28] border border-rovis-border dark:border-gray-700">
-                  <span className="text-[10px] text-rovis-muted block uppercase">{t('vastu.poojaMandir', 'Pooja Mandir')}</span>
-                  <span className="font-bold text-amber-500 mt-0.5 block">{selectedDir.roomPlacement.pooja}</span>
-                </div>
-                <div className="p-2.5 rounded-xl bg-white dark:bg-[#121A28] border border-rovis-border dark:border-gray-700">
-                  <span className="text-[10px] text-rovis-muted block uppercase">{t('vastu.kitchen', 'Kitchen')}</span>
-                  <span className="font-bold text-rovis-primary dark:text-white mt-0.5 block">{selectedDir.roomPlacement.kitchen}</span>
-                </div>
-                <div className="p-2.5 rounded-xl bg-white dark:bg-[#121A28] border border-rovis-border dark:border-gray-700">
-                  <span className="text-[10px] text-rovis-muted block uppercase">{t('vastu.masterSuite', 'Master Suite')}</span>
-                  <span className="font-bold text-rovis-primary dark:text-white mt-0.5 block">{selectedDir.roomPlacement.masterBed}</span>
-                </div>
+              {/* Description */}
+              <div className="mt-6 p-4 rounded-2xl bg-rovis-bg border border-rovis-border">
+                <h4 className="font-serif text-base font-bold text-rovis-primary mb-1">
+                  {current.name}
+                </h4>
+                <p className="text-xs text-rovis-muted leading-relaxed">
+                  {current.description}
+                </p>
               </div>
             </div>
 
-            <div className="pt-2">
+            <div className="mt-8 pt-4 border-t border-rovis-border">
               <button
-                onClick={() => openEnquiry({ name: `Vastu Consultation (${selectedDir.name})` })}
-                className="px-7 py-3 rounded-full bg-rovis-accent hover:bg-rovis-accent-hover text-white text-xs font-semibold tracking-widest uppercase transition-all shadow-md flex items-center gap-2 cursor-pointer"
+                onClick={() => openEnquiry({ name: `Vastu-Compliant Plot Consultation: ${current.name}` })}
+                className="w-full py-3.5 rounded-full bg-rovis-accent hover:bg-rovis-accent-hover text-white text-xs font-bold tracking-widest uppercase transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Sparkles className="w-4 h-4" /> {t('vastu.requestBtn', 'Request Vastu Plot Availability')}
+                <Sparkles className="w-4 h-4" />
+                <span>{t('vastu.enquireBtn', 'Enquire')} {current.name.split(' ')[0]} {t('vastu.plotSuffix', 'Plots')}</span>
               </button>
             </div>
           </div>
 
-          {/* Right Visual Compass Diagram */}
-          <div className="lg:col-span-5 flex flex-col items-center justify-center">
-            <div className="w-72 h-72 rounded-full border-4 border-dashed border-rovis-accent/40 relative flex items-center justify-center p-6 bg-white dark:bg-[#0F1722] shadow-2xl">
-              {/* Center Vastu Core */}
-              <div className="w-32 h-32 rounded-full bg-rovis-gold-light/60 dark:bg-rovis-accent/15 border-2 border-rovis-accent flex flex-col items-center justify-center text-center p-2">
-                <Sun className="w-8 h-8 text-amber-500 animate-spin-slow mb-1" />
-                <span className="text-[10px] font-bold uppercase tracking-widest text-rovis-primary dark:text-white">
-                  ब्रह्मस्थान
+          {/* Right Column: Architectural Blueprint Layout in Warm Cashmere */}
+          <div className="lg:col-span-6 bg-gradient-to-br from-[#FAF5EC] via-[#F4EDE0] to-[#EAE0CE] p-6 sm:p-10 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#E2D8C6]">
+                <span className="text-xs font-bold uppercase tracking-widest text-rovis-accent">
+                  {t('vastu.blueprintTitle', 'Recommended Spatial Blueprint')}
                 </span>
-                <span className="text-[9px] text-rovis-muted">Brahmasthan</span>
+                <span className="text-[11px] font-bold text-rovis-primary bg-white px-2.5 py-1 rounded-full border border-[#E2D8C6] shadow-xs">
+                  {isHindi ? 'वास्तु अनुसार कमरों की स्थिति' : 'Room Layout'}
+                </span>
               </div>
 
-              {/* Cardinal Labels */}
-              <div className="absolute top-2 text-xs font-bold text-rovis-accent font-mono">NORTH (उत्तर)</div>
-              <div className="absolute right-2 text-xs font-bold text-amber-500 font-mono">EAST (पूर्व)</div>
-              <div className="absolute bottom-2 text-xs font-bold text-rovis-muted font-mono">SOUTH (दक्षिण)</div>
-              <div className="absolute left-2 text-xs font-bold text-rovis-muted font-mono">WEST (पश्चिम)</div>
+              {/* 4 Quadrants Box */}
+              <div className="grid grid-cols-2 gap-3 mb-6">
+                <div className="p-4 rounded-2xl bg-white border border-[#E2D8C6] shadow-xs">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-rovis-accent block">
+                    {isHindi ? 'मुख्य प्रवेश द्वार' : 'Main Entrance Gate'}
+                  </span>
+                  <span className="font-serif text-base font-bold text-rovis-primary mt-1 block">
+                    {current.roomPlacement.entrance}
+                  </span>
+                  <span className="text-[10px] text-rovis-muted mt-0.5 block">{isHindi ? 'सकारात्मक ऊर्जा प्रवेश' : 'Optimal Energy Intake'}</span>
+                </div>
 
-              {/* Glowing Indicator for selected direction */}
-              <div className="absolute top-4 right-8 text-[9px] font-bold bg-rovis-accent text-white px-2 py-0.5 rounded-full shadow">
-                ईशान कोण
+                <div className="p-4 rounded-2xl bg-white border border-[#E2D8C6] shadow-xs">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 block">
+                    {isHindi ? 'पूजा मंदिर / ध्यान' : 'Pooja Mandir / Temple'}
+                  </span>
+                  <span className="font-serif text-base font-bold text-rovis-primary mt-1 block">
+                    {current.roomPlacement.pooja}
+                  </span>
+                  <span className="text-[10px] text-rovis-muted mt-0.5 block">{isHindi ? 'ईशान कोण की पावनता' : 'Sacred Quadrant'}</span>
+                </div>
+
+                <div className="p-4 rounded-2xl bg-white border border-[#E2D8C6] shadow-xs">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 block">
+                    {isHindi ? 'रसोई घर (Kitchen)' : 'Kitchen / Culinary'}
+                  </span>
+                  <span className="font-serif text-base font-bold text-rovis-primary mt-1 block">
+                    {current.roomPlacement.kitchen}
+                  </span>
+                  <span className="text-[10px] text-rovis-muted mt-0.5 block">{isHindi ? 'अग्नि तत्व संतुलन' : 'Agni Element Balance'}</span>
+                </div>
+
+                <div className="p-4 rounded-2xl bg-white border border-[#E2D8C6] shadow-xs">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-rovis-accent block">
+                    {isHindi ? 'मास्टर शयन कक्ष' : 'Master Suite / Bedroom'}
+                  </span>
+                  <span className="font-serif text-base font-bold text-rovis-primary mt-1 block">
+                    {current.roomPlacement.masterBed}
+                  </span>
+                  <span className="text-[10px] text-rovis-muted mt-0.5 block">{isHindi ? 'स्थिरता व सुरक्षा' : 'Stability & Grounding'}</span>
+                </div>
+              </div>
+
+              {/* Core Benefits Bullets */}
+              <div className="space-y-2 text-xs text-rovis-text font-medium border-t border-[#E2D8C6] pt-4">
+                <span className="font-bold uppercase tracking-wider text-rovis-primary block mb-2 text-[11px]">
+                  {t('vastu.advantagesTitle', 'Key Architectural Advantages:')}
+                </span>
+                {current.keyBenefits.map((b) => (
+                  <div key={b} className="flex items-center gap-2">
+                    <CheckCircle className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
+                    <span>{b}</span>
+                  </div>
+                ))}
               </div>
             </div>
-            <span className="text-xs text-rovis-muted mt-4 text-center">
-              * Cardinal alignment schematic for Rovis Royal City plotted layout
-            </span>
           </div>
         </div>
       </div>

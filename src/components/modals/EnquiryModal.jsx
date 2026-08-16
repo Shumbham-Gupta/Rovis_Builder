@@ -60,7 +60,7 @@ export default function EnquiryModal() {
         particleCount: 80,
         spread: 70,
         origin: { y: 0.6 },
-        colors: ['#B89B5E', '#D8C59A', '#111111']
+        colors: ['#C5942B', '#DFCB98', '#A74B2A']
       });
     }, 800);
   };
@@ -76,7 +76,7 @@ export default function EnquiryModal() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={closeModals}
-          className="fixed inset-0 bg-rovis-deep/80 backdrop-blur-md transition-opacity"
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
         />
 
         {/* Modal Window */}
@@ -85,22 +85,22 @@ export default function EnquiryModal() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
           transition={{ duration: 0.3, ease: 'easeOut' }}
-          className="relative w-full max-w-2xl bg-white dark:bg-[#121721] rounded-2xl shadow-2xl border border-rovis-border dark:border-[#1E2638] overflow-hidden z-10 my-8"
+          className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-rovis-border overflow-hidden z-10 my-8"
         >
           {/* Header Bar */}
-          <div className="bg-rovis-deep text-white px-6 py-5 flex items-center justify-between border-b border-white/10">
+          <div className="bg-gradient-to-r from-[#FAF5EC] via-[#F4EDE0] to-[#EAE0CE] text-rovis-primary px-6 py-5 flex items-center justify-between border-b border-[#E2D8C6]">
             <div>
-              <span className="text-[11px] tracking-widest uppercase font-semibold text-rovis-accent">
+              <span className="text-[11px] tracking-widest uppercase font-bold text-rovis-accent">
                 Direct Developer Enquiry
               </span>
-              <h3 className="text-xl font-serif font-bold text-white mt-0.5">
+              <h3 className="text-xl font-serif font-bold text-rovis-primary mt-0.5">
                 Connect With Rovis Advisory
               </h3>
             </div>
             <button
               onClick={closeModals}
               aria-label="Close Modal"
-              className="p-2 text-gray-400 hover:text-white rounded-full hover:bg-white/10 transition-colors"
+              className="p-2 text-rovis-muted hover:text-rovis-primary rounded-full hover:bg-black/5 transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -113,28 +113,28 @@ export default function EnquiryModal() {
                 animate={{ opacity: 1, scale: 1 }}
                 className="text-center py-8"
               >
-                <div className="w-16 h-16 bg-rovis-accent/15 text-rovis-accent rounded-full flex items-center justify-center mx-auto mb-4">
+                <div className="w-16 h-16 bg-emerald-500/15 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
                   <CheckCircle className="w-10 h-10" />
                 </div>
-                <h4 className="text-2xl font-serif font-bold text-rovis-primary dark:text-white">
+                <h4 className="text-2xl font-serif font-bold text-rovis-primary">
                   Enquiry Received
                 </h4>
                 <p className="text-rovis-muted mt-2 max-w-md mx-auto text-sm sm:text-base">
                   Thank you for your interest in Rovis properties. Our senior property advisor will get in touch with you shortly at <span className="font-semibold text-rovis-accent">{formData.phone}</span>.
                 </p>
 
-                <div className="mt-8 pt-6 border-t border-rovis-border dark:border-gray-800 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <div className="mt-8 pt-6 border-t border-rovis-border flex flex-col sm:flex-row items-center justify-center gap-4">
                   <a
                     href={`tel:${siteData.contact.phone.replace(/\s+/g, '')}`}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-rovis-accent hover:bg-rovis-accent-hover text-white text-xs font-semibold tracking-wider uppercase transition-colors"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-rovis-accent hover:bg-rovis-accent-hover text-white text-xs font-bold tracking-wider uppercase transition-colors shadow-md"
                   >
                     <Phone className="w-4 h-4" /> Call Directly: {siteData.contact.phoneDisplay}
                   </a>
                   <button
                     onClick={closeModals}
-                    className="px-6 py-3 rounded-full border border-rovis-border dark:border-gray-700 text-rovis-text dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 text-xs font-semibold tracking-wider uppercase transition-colors"
+                    className="px-6 py-3 rounded-full border border-rovis-border text-rovis-text hover:bg-gray-50 text-xs font-bold tracking-wider uppercase transition-colors cursor-pointer"
                   >
-                    Close Window
+                    Close
                   </button>
                 </div>
               </motion.div>
@@ -142,23 +142,23 @@ export default function EnquiryModal() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-rovis-text dark:text-gray-300 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-bold text-rovis-text uppercase tracking-wider mb-1.5">
                       Full Name *
                     </label>
                     <input
                       type="text"
-                      placeholder="e.g. Ramesh Kumar"
+                      placeholder="e.g. Ramesh Chandra"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className={`w-full px-4 py-2.5 rounded-lg border text-sm bg-rovis-bg dark:bg-[#080A0D] text-rovis-text dark:text-white focus:outline-none focus:ring-2 focus:ring-rovis-accent transition-all ${
-                        errors.name ? 'border-red-500' : 'border-rovis-border dark:border-gray-700'
+                      className={`w-full px-4 py-2.5 rounded-xl border text-sm bg-rovis-bg text-rovis-text focus:outline-none focus:ring-2 focus:ring-rovis-accent transition-all ${
+                        errors.name ? 'border-red-500' : 'border-rovis-border'
                       }`}
                     />
                     {errors.name && <p className="text-xs text-red-500 mt-1">{errors.name}</p>}
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-rovis-text dark:text-gray-300 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-bold text-rovis-text uppercase tracking-wider mb-1.5">
                       Phone Number *
                     </label>
                     <input
@@ -166,8 +166,8 @@ export default function EnquiryModal() {
                       placeholder="10-digit mobile number"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className={`w-full px-4 py-2.5 rounded-lg border text-sm bg-rovis-bg dark:bg-[#080A0D] text-rovis-text dark:text-white focus:outline-none focus:ring-2 focus:ring-rovis-accent transition-all ${
-                        errors.phone ? 'border-red-500' : 'border-rovis-border dark:border-gray-700'
+                      className={`w-full px-4 py-2.5 rounded-xl border text-sm bg-rovis-bg text-rovis-text focus:outline-none focus:ring-2 focus:ring-rovis-accent transition-all ${
+                        errors.phone ? 'border-red-500' : 'border-rovis-border'
                       }`}
                     />
                     {errors.phone && <p className="text-xs text-red-500 mt-1">{errors.phone}</p>}
@@ -176,7 +176,7 @@ export default function EnquiryModal() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-rovis-text dark:text-gray-300 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-bold text-rovis-text uppercase tracking-wider mb-1.5">
                       Email Address (Optional)
                     </label>
                     <input
@@ -184,91 +184,59 @@ export default function EnquiryModal() {
                       placeholder="name@domain.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className={`w-full px-4 py-2.5 rounded-lg border text-sm bg-rovis-bg dark:bg-[#080A0D] text-rovis-text dark:text-white focus:outline-none focus:ring-2 focus:ring-rovis-accent transition-all ${
-                        errors.email ? 'border-red-500' : 'border-rovis-border dark:border-gray-700'
+                      className={`w-full px-4 py-2.5 rounded-xl border text-sm bg-rovis-bg text-rovis-text focus:outline-none focus:ring-2 focus:ring-rovis-accent transition-all ${
+                        errors.email ? 'border-red-500' : 'border-rovis-border'
                       }`}
                     />
                     {errors.email && <p className="text-xs text-red-500 mt-1">{errors.email}</p>}
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-rovis-text dark:text-gray-300 uppercase tracking-wider mb-1.5">
-                      Selected Development
-                    </label>
-                    <select
-                      value={formData.project}
-                      onChange={(e) => setFormData({ ...formData, project: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-lg border border-rovis-border dark:border-gray-700 text-sm bg-rovis-bg dark:bg-[#080A0D] text-rovis-text dark:text-white focus:outline-none focus:ring-2 focus:ring-rovis-accent transition-all"
-                    >
-                      <option value="Rovis Royal City">Rovis Royal City (Naini)</option>
-                      <option value="Upcoming Phase II">Upcoming Plotted Phase II (Mungari)</option>
-                      <option value="General Residential Query">General Land / Plot Enquiry</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-semibold text-rovis-text dark:text-gray-300 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-bold text-rovis-text uppercase tracking-wider mb-1.5">
                       Preferred Plot Size
                     </label>
                     <select
                       value={formData.preferredPlotSize}
                       onChange={(e) => setFormData({ ...formData, preferredPlotSize: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-lg border border-rovis-border dark:border-gray-700 text-sm bg-rovis-bg dark:bg-[#080A0D] text-rovis-text dark:text-white focus:outline-none focus:ring-2 focus:ring-rovis-accent transition-all"
+                      className="w-full px-4 py-2.5 rounded-xl border border-rovis-border text-sm bg-rovis-bg text-rovis-text focus:outline-none focus:ring-2 focus:ring-rovis-accent transition-all shadow-xs"
                     >
-                      <option value="1,000 sq.ft. (25x40)">1,000 sq.ft. (25' × 40')</option>
-                      <option value="1,200 sq.ft. (30x40)">1,200 sq.ft. (30' × 40')</option>
-                      <option value="1,500 sq.ft. (30x50)">1,500 sq.ft. (30' × 50')</option>
-                      <option value="2,000+ sq.ft.">2,000+ sq.ft. (Grand Estate)</option>
-                      <option value="Not Sure / Need Consultation">Flexible / Consultation Needed</option>
+                      <option value="1,000 sq.ft.">1,000 sq.ft. (≈ 111 Gaj)</option>
+                      <option value="1,200 sq.ft.">1,200 sq.ft. (≈ 133 Gaj)</option>
+                      <option value="1,500 sq.ft.">1,500 sq.ft. (≈ 167 Gaj)</option>
+                      <option value="2,000+ sq.ft.">2,000+ sq.ft. (≈ 222+ Gaj)</option>
                     </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-rovis-text dark:text-gray-300 uppercase tracking-wider mb-1.5">
-                      Preferred Location
-                    </label>
-                    <input
-                      type="text"
-                      value={formData.preferredLocation}
-                      onChange={(e) => setFormData({ ...formData, preferredLocation: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-lg border border-rovis-border dark:border-gray-700 text-sm bg-rovis-bg dark:bg-[#080A0D] text-rovis-text dark:text-white focus:outline-none focus:ring-2 focus:ring-rovis-accent transition-all"
-                    />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-rovis-text dark:text-gray-300 uppercase tracking-wider mb-1.5">
-                    Any Specific Requirements (Optional)
+                  <label className="block text-xs font-bold text-rovis-text uppercase tracking-wider mb-1.5">
+                    Message / Special Requests (Optional)
                   </label>
                   <textarea
-                    rows={3}
-                    placeholder="Tell us about your timeline, orientation preference (East/North), or construction plans..."
+                    rows={2}
+                    placeholder="Tell us if you prefer East/North facing, corner plot, or have a specific timeframe..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-lg border border-rovis-border dark:border-gray-700 text-sm bg-rovis-bg dark:bg-[#080A0D] text-rovis-text dark:text-white focus:outline-none focus:ring-2 focus:ring-rovis-accent transition-all resize-none"
+                    className="w-full px-4 py-2.5 rounded-xl border border-rovis-border text-sm bg-rovis-bg text-rovis-text focus:outline-none focus:ring-2 focus:ring-rovis-accent transition-all resize-none shadow-xs"
                   />
                 </div>
 
-                <div className="pt-2 flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-1.5 text-[11px] text-rovis-muted">
-                    <ShieldCheck className="w-4 h-4 text-rovis-accent" />
-                    <span>Zero spam. Direct developer callback.</span>
+                <div className="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 border-t border-rovis-border">
+                  <div className="flex items-center gap-1.5 text-xs text-rovis-muted font-medium">
+                    <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                    <span>Direct Developer Transparency</span>
                   </div>
 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-rovis-accent hover:bg-rovis-accent-hover text-white text-xs font-semibold tracking-widest uppercase transition-all shadow-md hover:shadow-lg disabled:opacity-50"
+                    className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full bg-rovis-accent hover:bg-rovis-accent-hover text-white text-xs font-bold tracking-widest uppercase transition-all shadow-md hover:shadow-lg disabled:opacity-50 cursor-pointer"
                   >
                     {isSubmitting ? (
-                      <span className="flex items-center gap-2">
-                        <Clock className="w-4 h-4 animate-spin" /> Processing...
-                      </span>
+                      'Processing...'
                     ) : (
                       <span className="flex items-center gap-2">
-                        <Send className="w-4 h-4" /> Request Callback
+                        <Send className="w-4 h-4" /> Submit Enquiry
                       </span>
                     )}
                   </button>
