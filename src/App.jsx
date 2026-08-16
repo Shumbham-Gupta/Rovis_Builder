@@ -19,6 +19,7 @@ import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import ProjectsPage from './pages/ProjectsPage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
+import RudranshInfrastructurePage from './pages/RudranshInfrastructurePage';
 import LocationsPage from './pages/LocationsPage';
 import GalleryPage from './pages/GalleryPage';
 import ContactPage from './pages/ContactPage';
@@ -48,6 +49,7 @@ export default function App() {
                   <Route path="/about" element={<AboutPage />} />
                   <Route path="/projects" element={<ProjectsPage />} />
                   <Route path="/projects/rovis-royal-city" element={<ProjectDetailPage />} />
+                  <Route path="/projects/rudransh-infrastructure" element={<RudranshInfrastructurePage />} />
                   <Route path="/locations" element={<LocationsPage />} />
                   <Route path="/gallery" element={<GalleryPage />} />
                   <Route path="/contact" element={<ContactPage />} />

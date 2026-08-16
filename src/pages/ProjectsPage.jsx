@@ -24,7 +24,10 @@ export default function ProjectsPage() {
 
   const filteredProjects = filter === 'All'
     ? siteData.projects
-    : siteData.projects.filter((p) => (filter === 'Available' ? p.status === 'Available for Booking' : p.status.includes('Upcoming')));
+    : siteData.projects.filter((p) => {
+        if (filter === 'Available') return p.status === 'Available for Booking' || p.status.includes('Overview');
+        return p.status.includes('Upcoming') || p.status.includes('Planning');
+      });
 
   return (
     <div className="pt-24 lg:pt-28 pb-20 bg-rovis-bg transition-colors">
@@ -116,6 +119,11 @@ export default function ProjectsPage() {
                   <h3 className="font-serif text-2xl sm:text-3xl font-bold">
                     {project.name}
                   </h3>
+                  {project.hindiName && (
+                    <p className="text-sm font-bold text-rovis-champagne mt-0.5 font-['Noto_Sans_Devanagari',sans-serif]">
+                      {project.hindiName}
+                    </p>
+                  )}
                 </div>
               </div>
 

@@ -201,6 +201,44 @@ export const siteData = {
       ]
     },
     {
+      id: "rudransh-infrastructure",
+      slug: "rudransh-infrastructure",
+      name: "M/s Rudransh Infrastructure",
+      hindiName: "म/स रुद्रांश इंफ्रास्ट्रक्चर",
+      tagline: "A strategically located development opportunity in Prayagraj, Uttar Pradesh.",
+      subtitle: "Development in Dandi, Rewa Road",
+      location: "Dandi, Rewa Road, Prayagraj",
+      fullAddress: "264, Dandi, Rewa Road, Prayagraj, Uttar Pradesh, Bharat – 211008",
+      city: "Prayagraj",
+      state: "Uttar Pradesh",
+      country: "Bharat / India",
+      pincode: "211008",
+      secondaryPincode: "211007",
+      type: "Infrastructure & Development",
+      status: "Development Overview",
+      badge: "Strategic Location",
+      heroImage: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1600&auto=format&fit=crop",
+      overview: "M/s Rudransh Infrastructure (म/स रुद्रांश इंफ्रास्ट्रक्चर) is a strategically located development entity situated at 264, Dandi, Rewa Road, Prayagraj, Uttar Pradesh, Bharat – 211008.",
+      highlights: [
+        { title: "Strategic Corridor", description: "Direct positioning along the Dandi, Rewa Road arterial corridor.", icon: "MapPin" },
+        { title: "Prayagraj Growth Belt", description: "Located within the expanding infrastructure sector of South Prayagraj.", icon: "Compass" },
+        { title: "Verified Presence", description: "Official documentation and inquiry support available through our advisory team.", icon: "ShieldCheck" }
+      ],
+      amenities: [],
+      plotSizes: [],
+      connectivity: [
+        { landmark: "Rewa Road Arterial Link", distance: "Direct Access", type: "Transit Corridor" },
+        { landmark: "Prayagraj Urban Center", distance: "South Expansion Belt", type: "City Connection" }
+      ],
+      gallery: [
+        {
+          url: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1200&auto=format&fit=crop",
+          title: "Dandi Corridor Landscape",
+          category: "Location"
+        }
+      ]
+    },
+    {
       id: "upcoming-naini-heights",
       slug: "upcoming-plotted-phases",
       name: "Rovis Plotted Phase II (Upcoming)",
