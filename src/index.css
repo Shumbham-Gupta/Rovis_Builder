@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@import "swiper/css";
+@import "swiper/css/navigation";
+@import "swiper/css/pagination";
+@import "swiper/css/effect-fade";
+
+@theme {
+  --font-serif: "Cormorant Garamond", "Playfair Display", "Cinzel", Georgia, serif;
+  --font-royal: "Cinzel", "Playfair Display", Georgia, serif;
+  --font-display: "Playfair Display", "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Modern New-Generation Luxury Palette (Light & Luminous) */
+  --color-rovis-primary: #0F172A;
+  --color-rovis-deep: #0B1726;
+  --color-rovis-navy-dark: #060E18;
+  --color-rovis-bg: #FAFAFC;
+  --color-rovis-card: #FFFFFF;
+  --color-rovis-accent: #C5942B;
+  --color-rovis-accent-hover: #AC7E1E;
+  --color-rovis-champagne: #DFCB98;
+  --color-rovis-terracotta: #A74B2A;
+  --color-rovis-terracotta-light: #FAF2ED;
+  --color-rovis-tulsi: #1E4E36;
+  --color-rovis-tulsi-light: #F0FDF4;
+  --color-rovis-gold-light: #FBF6EB;
+  --color-rovis-text: #1E293B;
+  --color-rovis-muted: #64748B;
+  --color-rovis-border: #E2E8F0;
+}
+
+/* Dark mode theme overrides with Deep Indigo & Royal Gold */
+.dark {
+  --color-rovis-primary: #F8FAFC;
+  --color-rovis-deep: #070D14;
+  --color-rovis-navy-dark: #04080D;
+  --color-rovis-bg: #070D14;
+  --color-rovis-card: #0F1722;
+  --color-rovis-text: #F1F5F9;
+  --color-rovis-muted: #94A3B8;
+  --color-rovis-border: #1E293B;
+  --color-rovis-gold-light: #16202E;
+}
+
+/* Custom Luxury Indian Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-rovis-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #C5942B66;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C5942B;
+}
+
+/* Indian Architectural Jali / Lattice Subtle Pattern (Lighter & Modern) */
+.bg-jali-pattern {
+  background-image: radial-gradient(#C5942B 0.6px, transparent 0.6px), radial-gradient(#A74B2A 0.5px, #FAFAFC 0.5px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.dark .bg-jali-pattern {
+  background-image: radial-gradient(#C5942B 0.75px, transparent 0.75px), radial-gradient(#A74B2A 0.75px, #070D14 0.75px);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+}
+
+/* Ultra-Clean Modern Glassmorphism utilities */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.dark .glass-panel {
+  background: rgba(15, 23, 34, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(30, 41, 59, 0.8);
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.dark .glass-nav {
+  background: rgba(7, 13, 20, 0.9);
+}
+
+/* Royal Swarna / Kundan Gold Gradient */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #DFCB98 0%, #C5942B 50%, #8C6517 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.terracotta-gradient-text {
+  background: linear-gradient(135deg, #C25E38 0%, #A74B2A 60%, #742D15 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-border-gradient {
+  border-image: linear-gradient(to bottom, #DFCB98, #C5942B, transparent) 1;
+}
+
+/* Swiper custom styling for real estate carousels */
+.swiper-pagination-bullet {
+  background: #C5942B !important;
+  opacity: 0.35 !important;
+  transition: all 0.3s ease !important;
+}
+.swiper-pagination-bullet-active {
+  opacity: 1 !important;
+  width: 26px !important;
+  border-radius: 9999px !important;
+}
