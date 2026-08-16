@@ -46,6 +46,7 @@ export default function Navbar() {
   const navLinks = [
     { name: t('nav.about', 'About'), path: '/about', icon: FileText },
     { name: t('nav.projects', 'Projects'), path: '/projects', icon: Building2 },
+    { name: isHindi ? '3D अनुभव' : '3D View', path: '/#3d-viewer', isHash: true, icon: Compass },
     { name: t('nav.whyRovis', 'Why Rovis'), path: '/#why-rovis', isHash: true, icon: Compass },
     { name: t('nav.locations', 'Locations'), path: '/locations', icon: MapPin },
     { name: t('nav.gallery', 'Gallery'), path: '/gallery', icon: ImageIcon },

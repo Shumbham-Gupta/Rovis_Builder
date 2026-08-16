@@ -5,6 +5,7 @@ import TrustStrip from '../sections/home/TrustStrip';
 import AboutSection from '../sections/home/AboutSection';
 import FeaturedProject from '../sections/home/FeaturedProject';
 import DevelopmentProgressTracker from '../components/trust/DevelopmentProgressTracker';
+import RealEstateVisualizationSection from '../components/3d/RealEstateVisualizationSection';
 import InteractiveMasterPlan from '../components/layout/InteractiveMasterPlan';
 import VirtualTour360 from '../components/interactive/VirtualTour360';
 import WhyRovis from '../sections/home/WhyRovis';
@@ -38,37 +39,40 @@ export default function HomePage() {
       {/* 6. On-Ground Construction & Development Milestone Tracker */}
       <DevelopmentProgressTracker />
 
-      {/* 7. Interactive Master Subdivision & Plot Layout Grid */}
+      {/* 7. Interactive 3D Real Estate Multi-Story Towers & Site Map Visualization */}
+      <RealEstateVisualizationSection />
+
+      {/* 8. Interactive Master Subdivision & Plot Layout Grid */}
       <InteractiveMasterPlan />
 
-      {/* 8. 360° Interactive Virtual Site Tour with Hotspots */}
+      {/* 9. 360° Interactive Virtual Site Tour with Hotspots */}
       <VirtualTour360 />
 
-      {/* 9. Why Choose Rovis (Cashmere Sandstone Luxury Section) */}
+      {/* 10. Why Choose Rovis (Cashmere Sandstone Luxury Section) */}
       <WhyRovis />
 
-      {/* 10. Strategic Location & Growth Corridor Map */}
+      {/* 11. Strategic Location & Growth Corridor Map */}
       <LocationSection />
 
-      {/* 11. WhatsApp Drone & Site Video Lead Magnet */}
+      {/* 12. WhatsApp Drone & Site Video Lead Magnet */}
       <RequestVideoCta />
 
-      {/* 12. Smart Plot Discovery Explorer (Filter by Size & Vastu) */}
+      {/* 13. Smart Plot Discovery Explorer (Filter by Size & Vastu) */}
       <PropertyExplorer />
 
-      {/* 13. Plot Loan EMI & 5-Year Capital Growth Estimator */}
+      {/* 14. Plot Loan EMI & 5-Year Capital Growth Estimator */}
       <EmiAndGrowthCalculator />
 
-      {/* 14. Editorial Photo Gallery Preview */}
+      {/* 15. Editorial Photo Gallery Preview */}
       <GalleryPreview />
 
-      {/* 15. Verified Resident Reviews Infinite Marquee */}
+      {/* 16. Verified Resident Reviews Infinite Marquee */}
       <TestimonialsSection />
 
-      {/* 16. Action CTA Banner */}
+      {/* 17. Action CTA Banner */}
       <CtaBanner />
 
-      {/* 17. Direct Developer Contact & Office Location */}
+      {/* 18. Direct Developer Contact & Office Location */}
       <ContactSplit />
     </main>
   );
