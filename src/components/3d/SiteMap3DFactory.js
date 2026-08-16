@@ -139,11 +139,11 @@ export function createSiteMapScene(buildingsList) {
     const bModel = createBuildingModel(bData);
     
     // Scale appropriately based on floor count so tall 28-story building looks majestic
-    const scaleFactor = bData.id === 'building-01' ? 0.45 : 0.6;
+    const scaleFactor = bData.id === 'building-04' ? 0.45 : 0.6;
     bModel.scale.set(scaleFactor, scaleFactor, scaleFactor);
     bModel.position.set(bData.mapPosition.x, bData.mapPosition.y, bData.mapPosition.z);
 
-    const estHeight = bData.id === 'building-01' ? 80 * scaleFactor : bData.floors * 3.2 * scaleFactor;
+    const estHeight = bData.id === 'building-04' ? 80 * scaleFactor : bData.floors * 3.2 * scaleFactor;
 
     // Add clickable invisible bounding volume for map raycasting
     const boundGeo = new THREE.BoxGeometry(26 * scaleFactor, estHeight, 24 * scaleFactor);

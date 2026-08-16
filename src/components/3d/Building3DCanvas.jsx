@@ -35,17 +35,41 @@ const Building3DCanvas = forwardRef(function Building3DCanvas(
   const getCameraTarget = (currentMode, bId) => {
     if (currentMode === 'map') {
       return {
-        pos: new THREE.Vector3(0, 58, 72),
-        target: new THREE.Vector3(0, 6, 0),
+        pos: new THREE.Vector3(0, 62, 78),
+        target: new THREE.Vector3(0, 8, 0),
       };
     }
     const bData = buildings3DData.find((b) => b.id === bId) || buildings3DData[0];
     
-    // For 28-story Building 01 (Height ~78-85 units)
-    if (bId === 'building-01') {
-      const midHeight = 36;
+    // For 28-story Building 04 (Uploaded reference high-rise tower)
+    if (bId === 'building-04') {
+      const midHeight = 38;
       return {
-        pos: new THREE.Vector3(56, 42, 64), // Perfect three-quarter architectural perspective matching reference image
+        pos: new THREE.Vector3(42, 42, 65), // Clean front / slight three-quarter architectural view matching reference image
+        target: new THREE.Vector3(0, midHeight, 0),
+      };
+    }
+
+    if (bId === 'building-01') {
+      const midHeight = 22;
+      return {
+        pos: new THREE.Vector3(32, 28, 38),
+        target: new THREE.Vector3(0, midHeight, 0),
+      };
+    }
+
+    if (bId === 'building-02') {
+      const midHeight = 14;
+      return {
+        pos: new THREE.Vector3(28, 20, 32),
+        target: new THREE.Vector3(0, midHeight, 0),
+      };
+    }
+
+    if (bId === 'building-03') {
+      const midHeight = 26;
+      return {
+        pos: new THREE.Vector3(34, 32, 40),
         target: new THREE.Vector3(0, midHeight, 0),
       };
     }
